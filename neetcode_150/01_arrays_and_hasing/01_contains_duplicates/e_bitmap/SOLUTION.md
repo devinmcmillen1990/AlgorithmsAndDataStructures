@@ -36,4 +36,14 @@ Finding the bounds and scanning the array take `O(n)` time. Including bitmap ini
 
 This approach works best when values are close together. Even the two-element input `[-1000000000, 1000000000]` requires 250,000,001 bytes (about 238 MiB) for the bitmap.
 
+## Follow-up Questions
+
+| Question | Answer |
+| --- | --- |
+| What if the integers have a small, bounded range? | Allocate the bitmap from the known bounds and skip `min` and `max`. For example, values from 0 through 255 need just 256 bits, or 32 bytes. A boolean array also works. |
+| Can you solve this with `O(1)` additional memory? | A fixed range gives a fixed-size bitmap. If the range can grow, the bitmap needs `O(R)` bits. [Brute force](../a_brute_force/SOLUTION.md) uses constant space regardless of the range. |
+| What if the array is already sorted? | [Compare adjacent values](../d_sorting/SOLUTION.md) to avoid allocating a bitmap or finding the bounds. |
+| What if the input is a continuous stream? | With known bounds, allocate the bitmap once and check each arrival. If the bounds are unknown, a [hash set](../b_hash_set/SOLUTION.md) can grow as new values appear. |
+| What if the stream exceeds available memory? | Stream length alone does not matter if the bitmap fits. If the range is too wide, a disk-backed set gives exact answers. A Bloom filter can flag a new value as a repeat. |
+
 [Back to Contains Duplicates](../PROBLEM.md)

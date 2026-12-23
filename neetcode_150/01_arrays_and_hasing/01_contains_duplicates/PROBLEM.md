@@ -36,5 +36,3 @@ From the `neetcode_150` folder, run the following command.
 ```shell
 python 01_arrays_and_hasing/01_contains_duplicates/tests.py
 ```
-
-Each solution has its own unit test. To test a new case against all solutions, append an object with a descriptive `name`, an `input` array, and a boolean `expected` value to [`tests_cases.json`](./tests_cases.json).

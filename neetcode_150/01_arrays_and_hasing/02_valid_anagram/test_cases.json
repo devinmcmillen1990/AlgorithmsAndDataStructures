@@ -1,0 +1,194 @@
+[
+  {
+    "name": "example_racecar",
+    "input_s": "racecar",
+    "input_t": "carrace",
+    "expected": true
+  },
+  {
+    "name": "example_jar_and_jam",
+    "input_s": "jar",
+    "input_t": "jam",
+    "expected": false
+  },
+  {
+    "name": "example_single_letter",
+    "input_s": "x",
+    "input_t": "x",
+    "expected": true
+  },
+  {
+    "name": "different_single_letters",
+    "input_s": "a",
+    "input_t": "z",
+    "expected": false
+  },
+  {
+    "name": "two_letters_swapped",
+    "input_s": "az",
+    "input_t": "za",
+    "expected": true
+  },
+  {
+    "name": "one_repeated_letter_vs_two_distinct",
+    "input_s": "aa",
+    "input_t": "ab",
+    "expected": false
+  },
+  {
+    "name": "first_string_shorter",
+    "input_s": "ab",
+    "input_t": "aba",
+    "expected": false
+  },
+  {
+    "name": "second_string_shorter",
+    "input_s": "aab",
+    "input_t": "ab",
+    "expected": false
+  },
+  {
+    "name": "same_letter_different_lengths",
+    "input_s": "zzzz",
+    "input_t": "zzzzz",
+    "expected": false
+  },
+  {
+    "name": "identical_word",
+    "input_s": "banana",
+    "input_t": "banana",
+    "expected": true
+  },
+  {
+    "name": "all_one_letter",
+    "input_s": "zzzzzzzz",
+    "input_t": "zzzzzzzz",
+    "expected": true
+  },
+  {
+    "name": "reordered_distinct_letters",
+    "input_s": "listen",
+    "input_t": "silent",
+    "expected": true
+  },
+  {
+    "name": "reordered_repeated_letters",
+    "input_s": "anagram",
+    "input_t": "nagaram",
+    "expected": true
+  },
+  {
+    "name": "same_letters_different_counts",
+    "input_s": "aab",
+    "input_t": "abb",
+    "expected": false
+  },
+  {
+    "name": "same_frequency_pattern_assigned_to_different_letters",
+    "input_s": "aaabbc",
+    "input_t": "abbccc",
+    "expected": false
+  },
+  {
+    "name": "no_shared_letters",
+    "input_s": "aabb",
+    "input_t": "ccdd",
+    "expected": false
+  },
+  {
+    "name": "same_character_sum_different_letters",
+    "input_s": "ad",
+    "input_t": "bc",
+    "expected": false
+  },
+  {
+    "name": "same_xor_different_pairs",
+    "input_s": "aabb",
+    "input_t": "aacc",
+    "expected": false
+  },
+  {
+    "name": "unseen_letter_at_start",
+    "input_s": "abc",
+    "input_t": "xbc",
+    "expected": false
+  },
+  {
+    "name": "unseen_letter_at_end",
+    "input_s": "mississippi",
+    "input_t": "mississippz",
+    "expected": false
+  },
+  {
+    "name": "last_letter_exceeds_count",
+    "input_s": "aabbcc",
+    "input_t": "cabbaa",
+    "expected": false
+  },
+  {
+    "name": "first_and_last_letters_have_different_counts",
+    "input_s": "aazzzz",
+    "input_t": "aaazzz",
+    "expected": false
+  },
+  {
+    "name": "alternating_letters_grouped",
+    "input_s": "abababab",
+    "input_t": "aaaabbbb",
+    "expected": true
+  },
+  {
+    "name": "one_rare_letter_moved_to_end",
+    "input_s": "zaaaaaaaa",
+    "input_t": "aaaaaaaaz",
+    "expected": true
+  },
+  {
+    "name": "multiple_repeated_letters_grouped",
+    "input_s": "mississippi",
+    "input_t": "iiiimppssss",
+    "expected": true
+  },
+  {
+    "name": "uneven_groups_reordered",
+    "input_s": "aabbbbcccccddd",
+    "input_t": "cccccaadddbbbb",
+    "expected": true
+  },
+  {
+    "name": "cyclic_shift",
+    "input_s": "xyzxyzxyz",
+    "input_t": "yzxyzxyzx",
+    "expected": true
+  },
+  {
+    "name": "alphabet_reversed",
+    "input_s": "abcdefghijklmnopqrstuvwxyz",
+    "input_t": "zyxwvutsrqponmlkjihgfedcba",
+    "expected": true
+  },
+  {
+    "name": "alphabet_missing_m_with_extra_n",
+    "input_s": "abcdefghijklmnopqrstuvwxyz",
+    "input_t": "abcdefghijklnnopqrstuvwxyz",
+    "expected": false
+  },
+  {
+    "name": "alphabet_rotated",
+    "input_s": "abcdefghijklmnopqrstuvwxyz",
+    "input_t": "nopqrstuvwxyzabcdefghijklm",
+    "expected": true
+  },
+  {
+    "name": "two_alphabets_grouped_in_pairs",
+    "input_s": "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz",
+    "input_t": "aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz",
+    "expected": true
+  },
+  {
+    "name": "two_alphabets_with_last_pair_changed",
+    "input_s": "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz",
+    "input_t": "aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyyz",
+    "expected": false
+  }
+]

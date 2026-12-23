@@ -9,3 +9,7 @@
   - [Sorting](./01_contains_duplicates/d_sorting/SOLUTION.md)
   - [Bitmap](./01_contains_duplicates/e_bitmap/SOLUTION.md)
 - [Valid Anagram](./02_valid_anagram/PROBLEM.md)
+  - [Sorting](./02_valid_anagram/a_sorting/SOLUTION.md)
+  - [Frequency Counting with Two Hash Tables](./02_valid_anagram/b_frequency_counting_with_two_hash_tables/SOLUTION.md)
+  - [Frequency Subtraction with One Hash Table](./02_valid_anagram/c_frequency_subtracting_with_one_hash_set/SOLUTION.md)
+  - [Frequency Subtraction with One Array](./02_valid_anagram/d_frequency_subtracting_with_one_array/SOLUTION.md)
