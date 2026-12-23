@@ -1,3 +1,5 @@
+[Arrays and Hashing](../../README.md) / [Contains Duplicates](../PROBLEM.md)
+
 # Contains Duplicates - Bitmap Solution
 
 Reserve one bit for each integer from `low = min(nums)` through `high = max(nums)`. Subtracting `low` maps the smallest value to bit zero, even when the input contains negative numbers.
@@ -33,3 +35,5 @@ For a nonempty array of length `n`, let `R = high - low + 1` be the number of in
 Finding the bounds and scanning the array take `O(n)` time. Including bitmap initialization, the total time is `O(n + R)` and the extra space is `O(R)` bits.
 
 This approach works best when values are close together. Even the two-element input `[-1000000000, 1000000000]` requires 250,000,001 bytes (about 238 MiB) for the bitmap.
+
+[Back to Contains Duplicates](../PROBLEM.md)

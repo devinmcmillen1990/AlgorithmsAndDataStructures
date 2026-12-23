@@ -1,3 +1,5 @@
+[Back to Arrays and Hashing](../README.md)
+
 # Contains Duplicates
 
 **Topics** Array, Hash Set, Sorting, Bitmap
