@@ -13,3 +13,8 @@
   - [Frequency Counting with Two Hash Tables](./02_valid_anagram/b_frequency_counting_with_two_hash_tables/SOLUTION.md)
   - [Frequency Subtraction with One Hash Table](./02_valid_anagram/c_frequency_subtracting_with_one_hash_set/SOLUTION.md)
   - [Frequency Subtraction with One Array](./02_valid_anagram/d_frequency_subtracting_with_one_array/SOLUTION.md)
+- [Two Sum](./03_two_sum/PROBLEM.md)
+  - [Brute Force](./03_two_sum/a_brute_force/SOLUTION.md)
+  - [Sorting and Two Pointers](./03_two_sum/b_sorting_and_two_pointers/SOLUTION.md)
+  - [Two-Pass Hash Map](./03_two_sum/c_two_pass_hash_map/SOLUTION.md)
+  - [One-Pass Hash Map](./03_two_sum/d_one_pass_hash_map/SOLUTION.md)

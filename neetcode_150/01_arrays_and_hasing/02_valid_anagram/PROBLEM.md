@@ -35,7 +35,7 @@ Output: true
 
 ## Running the Python Tests
 
-From the `neetcode_150` folder, run the following command to test every solution against [`test_cases.json`](./test_cases.json).
+From the `neetcode_150` faolder, run the following command to test every solution against [`test_cases.json`](./test_cases.json).
 
 ```shell
 python 01_arrays_and_hasing/02_valid_anagram/tests.py
