@@ -18,3 +18,8 @@
   - [Sorting and Two Pointers](./03_two_sum/b_sorting_and_two_pointers/SOLUTION.md)
   - [Two-Pass Hash Map](./03_two_sum/c_two_pass_hash_map/SOLUTION.md)
   - [One-Pass Hash Map](./03_two_sum/d_one_pass_hash_map/SOLUTION.md)
+- [Group Anagrams](./04_group_anagrams/PROBLEM.md)
+  - [Brute Force](./04_group_anagrams/a_brute_force/SOLUTION.md)
+  - [Sorting and Hash Table](./04_group_anagrams/b_sorting_and_hash_table/SOLUTION.md)
+  - [Character Frequency Tuple](./04_group_anagrams/c_character_frequency_tuple/SOLUTION.md)
+  - [Counter and Frozenset](./04_group_anagrams/d_counter_and_frozen_set/SOLUTION.md)

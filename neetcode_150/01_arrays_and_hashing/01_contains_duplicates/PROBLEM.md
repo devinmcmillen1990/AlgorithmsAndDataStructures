@@ -34,5 +34,5 @@ Output: false
 From the `neetcode_150` folder, run the following command.
 
 ```shell
-python 01_arrays_and_hasing/01_contains_duplicates/tests.py
+python 01_arrays_and_hashing/01_contains_duplicates/tests.py
 ```

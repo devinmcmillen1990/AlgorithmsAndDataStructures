@@ -19,7 +19,7 @@ from utils.load_test_cases import load_test_cases
 
 
 class TestContainsDuplicates(unittest.TestCase):
-    cases = load_test_cases(PROBLEM_DIR / "tests_cases.json")
+    cases = load_test_cases(PROBLEM_DIR / "test_cases.json")
 
     def _check_cases(self, solution) -> None:
         for case in self.cases:

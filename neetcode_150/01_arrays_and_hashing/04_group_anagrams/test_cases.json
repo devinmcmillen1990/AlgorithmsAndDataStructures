@@ -1,0 +1,289 @@
+[
+  {
+    "name": "example_interleaved_groups",
+    "input": ["act", "pots", "tops", "cat", "stop", "hat"],
+    "expected": [
+      ["hat"],
+      ["act", "cat"],
+      ["stop", "pots", "tops"]
+    ]
+  },
+  {
+    "name": "example_single_letter",
+    "input": ["x"],
+    "expected": [
+      ["x"]
+    ]
+  },
+  {
+    "name": "example_empty_word",
+    "input": [""],
+    "expected": [
+      [""]
+    ]
+  },
+  {
+    "name": "example_duplicate_word_in_mixed_groups",
+    "input": ["cat", "act", "cat", "dog"],
+    "expected": [
+      ["cat", "act", "cat"],
+      ["dog"]
+    ]
+  },
+  {
+    "name": "classic_mixed_groups",
+    "input": ["eat", "tea", "tan", "ate", "nat", "bat"],
+    "expected": [
+      ["bat"],
+      ["nat", "tan"],
+      ["ate", "eat", "tea"]
+    ]
+  },
+  {
+    "name": "identical_words_are_preserved",
+    "input": ["cat", "cat", "cat"],
+    "expected": [
+      ["cat", "cat", "cat"]
+    ]
+  },
+  {
+    "name": "repeated_empty_words",
+    "input": ["", "", ""],
+    "expected": [
+      ["", "", ""]
+    ]
+  },
+  {
+    "name": "empty_words_among_nonempty_words",
+    "input": ["", "a", "", "aaa", "a", "aa"],
+    "expected": [
+      ["a", "a"],
+      ["aa"],
+      ["aaa"],
+      ["", ""]
+    ]
+  },
+  {
+    "name": "repeated_single_letters",
+    "input": ["a", "z", "z", "b", "a"],
+    "expected": [
+      ["z", "z"],
+      ["a", "a"],
+      ["b"]
+    ]
+  },
+  {
+    "name": "no_anagrams_equal_length",
+    "input": ["red", "fox", "hen", "pig", "cow"],
+    "expected": [
+      ["fox"],
+      ["pig"],
+      ["hen"],
+      ["cow"],
+      ["red"]
+    ]
+  },
+  {
+    "name": "all_permutations",
+    "input": ["abc", "acb", "bac", "bca", "cab", "cba"],
+    "expected": [
+      ["cba", "cab", "bca", "bac", "acb", "abc"]
+    ]
+  },
+  {
+    "name": "mixed_duplicates_and_permutations",
+    "input": ["abc", "abc", "bca", "abc", "cab"],
+    "expected": [
+      ["bca", "abc", "abc", "cab", "abc"]
+    ]
+  },
+  {
+    "name": "same_letter_different_lengths",
+    "input": ["a", "aa", "aaa", "aaaa", "aaa"],
+    "expected": [
+      ["a"],
+      ["aa"],
+      ["aaa", "aaa"],
+      ["aaaa"]
+    ]
+  },
+  {
+    "name": "same_letter_set_different_counts",
+    "input": ["aab", "abb", "baa", "aba", "bab", "bba", "aaa"],
+    "expected": [
+      ["aba", "aab", "baa"],
+      ["abb", "bab", "bba"],
+      ["aaa"]
+    ]
+  },
+  {
+    "name": "equal_character_sums",
+    "input": ["ad", "bc", "cb", "da"],
+    "expected": [
+      ["da", "ad"],
+      ["bc", "cb"]
+    ]
+  },
+  {
+    "name": "different_pairs_with_even_counts",
+    "input": ["aabb", "aacc", "bbcc", "ccaa", "baba", "bccb"],
+    "expected": [
+      ["aabb", "baba"],
+      ["aacc", "ccaa"],
+      ["bbcc", "bccb"]
+    ]
+  },
+  {
+    "name": "multi_digit_counts_need_distinct_slots",
+    "input": ["abbbbbbbbbbb", "aaaaaaaaaaab", "bbbbbbbbbbba", "baaaaaaaaaaa"],
+    "expected": [
+      ["abbbbbbbbbbb", "bbbbbbbbbbba"],
+      ["aaaaaaaaaaab", "baaaaaaaaaaa"]
+    ]
+  },
+  {
+    "name": "first_group_matches_last_word",
+    "input": ["abc", "def", "gh", "ijk", "bca"],
+    "expected": [
+      ["abc", "bca"],
+      ["def"],
+      ["gh"],
+      ["ijk"]
+    ]
+  },
+  {
+    "name": "last_group_matches_next_word",
+    "input": ["sun", "cat", "moon", "mono"],
+    "expected": [
+      ["moon", "mono"],
+      ["cat"],
+      ["sun"]
+    ]
+  },
+  {
+    "name": "shared_prefixes_and_suffixes",
+    "input": ["ab", "abc", "cba", "ba", "abcd", "dcba", "b"],
+    "expected": [
+      ["ba", "ab"],
+      ["b"],
+      ["abc", "cba"],
+      ["dcba", "abcd"]
+    ]
+  },
+  {
+    "name": "shorter_words_do_not_join_longer_group",
+    "input": ["rats", "arts", "star", "tars", "tsar", "tar", "rat"],
+    "expected": [
+      ["rat", "tar"],
+      ["star", "rats", "tsar", "arts", "tars"]
+    ]
+  },
+  {
+    "name": "alphabet_in_different_orders",
+    "input": ["abcdefghijklmnopqrstuvwxyz", "zyxwvutsrqponmlkjihgfedcba", "nopqrstuvwxyzabcdefghijklm"],
+    "expected": [
+      ["zyxwvutsrqponmlkjihgfedcba", "abcdefghijklmnopqrstuvwxyz", "nopqrstuvwxyzabcdefghijklm"]
+    ]
+  },
+  {
+    "name": "alphabet_missing_one_letter",
+    "input": ["abcdefghijklmnopqrstuvwxyz", "bcdefghijklmnopqrstuvwxyz", "zyxwvutsrqponmlkjihgfedcb", "zyxwvutsrqponmlkjihgfedcba", "abcdefghijklmnopqrstuvwxy"],
+    "expected": [
+      ["abcdefghijklmnopqrstuvwxyz", "zyxwvutsrqponmlkjihgfedcba"],
+      ["bcdefghijklmnopqrstuvwxyz", "zyxwvutsrqponmlkjihgfedcb"],
+      ["abcdefghijklmnopqrstuvwxy"]
+    ]
+  },
+  {
+    "name": "first_and_last_alphabet_positions",
+    "input": ["az", "za", "zz", "aa", "az", "zza", "azz"],
+    "expected": [
+      ["za", "az", "az"],
+      ["aa"],
+      ["zz"],
+      ["azz", "zza"]
+    ]
+  },
+  {
+    "name": "reversed_key_insertion_order",
+    "input": ["aabbc", "cbbaa", "bacab", "abcab", "cabba"],
+    "expected": [
+      ["aabbc", "bacab", "cbbaa", "cabba", "abcab"]
+    ]
+  },
+  {
+    "name": "longer_words",
+    "input": ["listen", "google", "silent", "enlist", "gogole", "inlets", "tinsel"],
+    "expected": [
+      ["google", "gogole"],
+      ["listen", "silent", "enlist", "inlets", "tinsel"]
+    ]
+  },
+  {
+    "name": "all_groups_revisited",
+    "input": ["ab", "cd", "ef", "gh", "hg", "fe", "dc", "ba"],
+    "expected": [
+      ["ab", "ba"],
+      ["cd", "dc"],
+      ["ef", "fe"],
+      ["gh", "hg"]
+    ]
+  },
+  {
+    "name": "interleaved_duplicate_occurrences",
+    "input": ["no", "on", "in", "ni", "no", "on", "in", "in"],
+    "expected": [
+      ["in", "ni", "in", "in"],
+      ["no", "on", "no", "on"]
+    ]
+  },
+  {
+    "name": "palindromes_and_permutations",
+    "input": ["level", "deed", "elvel", "eded", "lever", "revle"],
+    "expected": [
+      ["lever", "revle"],
+      ["deed", "eded"],
+      ["level", "elvel"]
+    ]
+  },
+  {
+    "name": "unequal_group_sizes",
+    "input": ["one", "two", "three", "neo", "four", "owt", "eno", "five"],
+    "expected": [
+      ["one", "neo", "eno"],
+      ["two", "owt"],
+      ["three"],
+      ["four"],
+      ["five"]
+    ]
+  },
+  {
+    "name": "same_counts_assigned_to_other_letters",
+    "input": ["aaabbc", "abbbcc", "cbbaaa", "bccbab", "aabbbc"],
+    "expected": [
+      ["aaabbc", "cbbaaa"],
+      ["abbbcc", "bccbab"],
+      ["aabbbc"]
+    ]
+  },
+  {
+    "name": "empty_and_mixed_groups_in_reverse_order",
+    "input": ["xy", "", "z", "yx", "zy", "yz", "", "xyz", "zyx"],
+    "expected": [
+      ["xyz", "zyx"],
+      ["", ""],
+      ["z"],
+      ["yz", "zy"],
+      ["xy", "yx"]
+    ]
+  },
+  {
+    "name": "maximum_word_length",
+    "input": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab", "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaz", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],
+    "expected": [
+      ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaz"],
+      ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab", "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],
+      ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+    ]
+  }
+]

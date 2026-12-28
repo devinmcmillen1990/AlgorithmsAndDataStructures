@@ -1,0 +1,202 @@
+[
+  {
+    "name": "example_question",
+    "input": "Was it a car or a cat I saw?",
+    "expected": true
+  },
+  {
+    "name": "example_mismatch",
+    "input": "tab a cat",
+    "expected": false
+  },
+  {
+    "name": "single_lowercase_letter",
+    "input": "z",
+    "expected": true
+  },
+  {
+    "name": "single_uppercase_letter",
+    "input": "A",
+    "expected": true
+  },
+  {
+    "name": "single_digit",
+    "input": "0",
+    "expected": true
+  },
+  {
+    "name": "single_space",
+    "input": " ",
+    "expected": true
+  },
+  {
+    "name": "single_punctuation_mark",
+    "input": "!",
+    "expected": true
+  },
+  {
+    "name": "only_spaces",
+    "input": "       ",
+    "expected": true
+  },
+  {
+    "name": "only_punctuation",
+    "input": "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~",
+    "expected": true
+  },
+  {
+    "name": "one_alphanumeric_among_symbols",
+    "input": "!?..7, ;;",
+    "expected": true
+  },
+  {
+    "name": "equal_pair_mixed_case",
+    "input": "aA",
+    "expected": true
+  },
+  {
+    "name": "unequal_pair",
+    "input": "ab",
+    "expected": false
+  },
+  {
+    "name": "odd_length_word",
+    "input": "racecar",
+    "expected": true
+  },
+  {
+    "name": "even_length_word",
+    "input": "noon",
+    "expected": true
+  },
+  {
+    "name": "same_letter_mixed_case",
+    "input": "aaAAaaA",
+    "expected": true
+  },
+  {
+    "name": "mixed_case_odd_length",
+    "input": "RaDaR",
+    "expected": true
+  },
+  {
+    "name": "mixed_case_even_length",
+    "input": "AbBa",
+    "expected": true
+  },
+  {
+    "name": "first_pair_mismatch",
+    "input": "abccbx",
+    "expected": false
+  },
+  {
+    "name": "innermost_pair_mismatch",
+    "input": "abxyba",
+    "expected": false
+  },
+  {
+    "name": "odd_length_inner_mismatch",
+    "input": "abxca",
+    "expected": false
+  },
+  {
+    "name": "leading_punctuation",
+    "input": "...Level",
+    "expected": true
+  },
+  {
+    "name": "trailing_punctuation",
+    "input": "level?!",
+    "expected": true
+  },
+  {
+    "name": "trailing_punctuation_with_mismatch",
+    "input": "ab!",
+    "expected": false
+  },
+  {
+    "name": "unequal_punctuation_runs",
+    "input": "..a---b!b,a??",
+    "expected": true
+  },
+  {
+    "name": "punctuation_between_outer_matches",
+    "input": "aab!aa",
+    "expected": true
+  },
+  {
+    "name": "only_punctuation_in_center",
+    "input": "A---a",
+    "expected": true
+  },
+  {
+    "name": "whitespace_around_non_palindrome",
+    "input": "    cat    ",
+    "expected": false
+  },
+  {
+    "name": "underscores_are_ignored",
+    "input": "_ab__A",
+    "expected": true
+  },
+  {
+    "name": "digit_and_letter_mismatch",
+    "input": "0P",
+    "expected": false
+  },
+  {
+    "name": "zero_and_letter_o",
+    "input": "0o",
+    "expected": false
+  },
+  {
+    "name": "digits_are_significant",
+    "input": "a1b2a",
+    "expected": false
+  },
+  {
+    "name": "numeric_palindrome",
+    "input": "123454321",
+    "expected": true
+  },
+  {
+    "name": "numeric_non_palindrome",
+    "input": "123421",
+    "expected": false
+  },
+  {
+    "name": "digits_with_separators",
+    "input": "12:3-21",
+    "expected": true
+  },
+  {
+    "name": "letters_and_digits_mirrored",
+    "input": "1A 2b2 a1",
+    "expected": true
+  },
+  {
+    "name": "outer_digits_differ",
+    "input": "2racecar3",
+    "expected": false
+  },
+  {
+    "name": "classic_phrase",
+    "input": "A man, a plan, a canal: Panama",
+    "expected": true
+  },
+  {
+    "name": "apostrophe_and_spaces",
+    "input": "No 'x' in Nixon",
+    "expected": true
+  },
+  {
+    "name": "punctuation_and_sentence_case",
+    "input": "Madam, I'm Adam.",
+    "expected": true
+  },
+  {
+    "name": "long_matching_prefix_and_suffix",
+    "input": "abcde1234-5678-4321edcba",
+    "expected": false
+  }
+]

@@ -42,5 +42,5 @@ Explanation: The two 5s occupy different indices.
 From the `neetcode_150` folder, run the following command to test every solution against [`test_cases.json`](./test_cases.json).
 
 ```shell
-python 01_arrays_and_hasing/03_two_sum/tests.py
+python 01_arrays_and_hashing/03_two_sum/tests.py
 ```
