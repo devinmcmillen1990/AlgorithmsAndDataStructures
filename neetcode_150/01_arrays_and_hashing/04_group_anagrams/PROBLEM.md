@@ -2,6 +2,8 @@
 
 # Group Anagrams
 
+[View this problem on NeetCode](https://neetcode.io/problems/anagram-groups/question?list=neetcode150)
+
 **Topics** Array, Hash Table, Sorting, String
 
 Given an array of strings `strs`, group the anagrams together. Include every input word as many times as it appears. Both the groups and the words within each group may appear in any order.

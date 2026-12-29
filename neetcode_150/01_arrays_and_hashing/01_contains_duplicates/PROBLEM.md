@@ -2,6 +2,8 @@
 
 # Contains Duplicates
 
+[View this problem on NeetCode](https://neetcode.io/problems/duplicate-integer/question?list=neetcode150)
+
 **Topics** Array, Hash Set, Sorting, Bitmap
 
 Given an integer array `nums`, return `true` if any value appears more than once. Otherwise, return `false`.

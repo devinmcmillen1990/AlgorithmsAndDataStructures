@@ -2,6 +2,8 @@
 
 # Valid Palindrome
 
+[View this problem on NeetCode](https://neetcode.io/problems/is-palindrome/question?list=neetcode150)
+
 **Topics** String, Two Pointers
 
 Given a string `s`, return `true` if it reads the same forward and backward after ignoring case and removing all non-alphanumeric characters. Otherwise, return `false`.

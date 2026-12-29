@@ -2,6 +2,8 @@
 
 # Two Sum
 
+[View this problem on NeetCode](https://neetcode.io/problems/two-integer-sum/question?list=neetcode150)
+
 **Topics** Array, Hash Table, Sorting, Two Pointers
 
 Given an integer array `nums` and an integer `target`, return the original indices `[i, j]` such that `nums[i] + nums[j] == target` and `i < j`.

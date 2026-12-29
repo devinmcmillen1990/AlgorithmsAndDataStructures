@@ -2,6 +2,8 @@
 
 # Valid Anagram
 
+[View this problem on NeetCode](https://neetcode.io/problems/is-anagram/question?list=neetcode150)
+
 **Topics** String, Hash Table, Array, Sorting
 
 Given two strings `s` and `t`, return `true` if they are anagrams of each other. Otherwise, return `false`.

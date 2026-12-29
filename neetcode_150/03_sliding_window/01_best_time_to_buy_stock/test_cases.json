@@ -1,0 +1,202 @@
+[
+  {
+    "name": "example_buy_low_sell_later",
+    "input": [10, 1, 5, 6, 7, 1],
+    "expected": 6
+  },
+  {
+    "name": "example_falling_prices",
+    "input": [10, 8, 7, 5, 2],
+    "expected": 0
+  },
+  {
+    "name": "worked_example_hold_through_dip",
+    "input": [7, 1, 5, 3, 6, 4],
+    "expected": 5
+  },
+  {
+    "name": "one_day_zero",
+    "input": [0],
+    "expected": 0
+  },
+  {
+    "name": "one_day_maximum",
+    "input": [10000],
+    "expected": 0
+  },
+  {
+    "name": "two_days_gain",
+    "input": [4, 9],
+    "expected": 5
+  },
+  {
+    "name": "two_days_loss",
+    "input": [9, 4],
+    "expected": 0
+  },
+  {
+    "name": "two_days_equal",
+    "input": [5, 5],
+    "expected": 0
+  },
+  {
+    "name": "maximum_possible_profit",
+    "input": [0, 10000],
+    "expected": 10000
+  },
+  {
+    "name": "price_bounds_wrong_order",
+    "input": [10000, 0],
+    "expected": 0
+  },
+  {
+    "name": "all_zero",
+    "input": [0, 0, 0, 0, 0],
+    "expected": 0
+  },
+  {
+    "name": "constant_price",
+    "input": [17, 17, 17, 17, 17],
+    "expected": 0
+  },
+  {
+    "name": "strictly_increasing",
+    "input": [1, 2, 3, 4, 5, 6, 7],
+    "expected": 6
+  },
+  {
+    "name": "decline_with_plateaus",
+    "input": [9, 9, 6, 6, 6, 2, 0, 0],
+    "expected": 0
+  },
+  {
+    "name": "rise_with_plateaus",
+    "input": [2, 2, 3, 3, 5, 5, 8, 8],
+    "expected": 6
+  },
+  {
+    "name": "best_trade_first_two_days",
+    "input": [2, 10, 7, 4, 1],
+    "expected": 8
+  },
+  {
+    "name": "best_trade_last_two_days",
+    "input": [9, 7, 5, 3, 1, 12],
+    "expected": 11
+  },
+  {
+    "name": "best_trade_spans_full_input",
+    "input": [1, 7, 2, 6, 3, 10],
+    "expected": 9
+  },
+  {
+    "name": "best_trade_inside_input",
+    "input": [15, 7, 2, 5, 11, 3, 4],
+    "expected": 9
+  },
+  {
+    "name": "highest_price_before_lowest",
+    "input": [10, 2, 6, 3, 8],
+    "expected": 6
+  },
+  {
+    "name": "lowest_price_after_best_sale",
+    "input": [2, 9, 5, 0, 3],
+    "expected": 7
+  },
+  {
+    "name": "new_low_replaces_earlier_buy",
+    "input": [6, 8, 3, 7, 10],
+    "expected": 7
+  },
+  {
+    "name": "earlier_max_survives_late_drop",
+    "input": [1, 9, 0, 4],
+    "expected": 8
+  },
+  {
+    "name": "lower_second_peak_better_trade",
+    "input": [8, 10, 1, 7],
+    "expected": 6
+  },
+  {
+    "name": "higher_second_peak_keeps_first_buy",
+    "input": [2, 7, 3, 9],
+    "expected": 7
+  },
+  {
+    "name": "two_equal_best_trades",
+    "input": [3, 8, 1, 6],
+    "expected": 5
+  },
+  {
+    "name": "repeated_minimum_before_peak",
+    "input": [9, 2, 5, 2, 8, 3],
+    "expected": 6
+  },
+  {
+    "name": "repeated_maximum_after_dip",
+    "input": [3, 9, 2, 9, 1],
+    "expected": 7
+  },
+  {
+    "name": "only_one_transaction_allowed",
+    "input": [1, 4, 2, 6, 3, 7],
+    "expected": 6
+  },
+  {
+    "name": "alternating_extremes",
+    "input": [10000, 0, 10000, 0, 10000],
+    "expected": 10000
+  },
+  {
+    "name": "zero_after_first_peak",
+    "input": [5, 8, 0, 7, 3],
+    "expected": 7
+  },
+  {
+    "name": "last_day_zero",
+    "input": [4, 10, 8, 5, 0],
+    "expected": 6
+  },
+  {
+    "name": "zeros_before_first_increase",
+    "input": [0, 0, 0, 1],
+    "expected": 1
+  },
+  {
+    "name": "one_unit_gain_amid_decline",
+    "input": [10, 8, 6, 7, 5, 2],
+    "expected": 1
+  },
+  {
+    "name": "near_maximum_prices",
+    "input": [9999, 9997, 10000, 9998],
+    "expected": 3
+  },
+  {
+    "name": "many_resets_before_recovery",
+    "input": [13, 12, 14, 8, 9, 3, 2, 1, 2, 5, 9],
+    "expected": 8
+  },
+  {
+    "name": "small_dip_retains_running_gain",
+    "input": [1, 5, 3, 6],
+    "expected": 5
+  },
+  {
+    "name": "large_drop_resets_running_gain",
+    "input": [4, 8, 1, 2, 6],
+    "expected": 5
+  },
+  {
+    "name": "profit_across_many_dips",
+    "input": [3, 10, 4, 11, 5, 12, 6, 13, 7, 14],
+    "expected": 11
+  },
+  {
+    "name": "late_recovery_with_flat_bottom",
+    "input": [12, 14, 13, 9, 10, 8, 6, 5, 5, 5, 5, 5, 6, 5, 11, 10, 12, 7, 13, 10],
+    "expected": 8
+  }
+]
