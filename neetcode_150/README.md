@@ -11,3 +11,4 @@
 - [Linked List](./05_linked_list/README.md)
 - [Stack](./06_stack/README.md)
 - [Trees](./07_trees/README.md)
+- [Tries](./08_tries/README.md)

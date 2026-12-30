@@ -1,0 +1,559 @@
+[
+  {
+    "name": "example_dog_then_do",
+    "input": [
+      ["insert", "dog"],
+      ["search", "dog"],
+      ["search", "do"],
+      ["startsWith", "do"],
+      ["insert", "do"],
+      ["search", "do"]
+    ],
+    "expected": [null, true, false, true, null, true]
+  },
+  {
+    "name": "empty_trie",
+    "input": [
+      ["search", "a"],
+      ["startsWith", "a"],
+      ["startsWith", "zoo"],
+      ["search", "zoo"]
+    ],
+    "expected": [false, false, false, false]
+  },
+  {
+    "name": "one_letter_word",
+    "input": [
+      ["insert", "a"],
+      ["search", "a"],
+      ["startsWith", "a"],
+      ["search", "aa"],
+      ["startsWith", "aa"],
+      ["search", "z"],
+      ["startsWith", "z"]
+    ],
+    "expected": [null, true, true, false, false, false, false]
+  },
+  {
+    "name": "exact_word_is_also_a_prefix",
+    "input": [
+      ["insert", "tree"],
+      ["startsWith", "tree"],
+      ["search", "tree"],
+      ["startsWith", "trees"],
+      ["search", "trees"]
+    ],
+    "expected": [null, true, true, false, false]
+  },
+  {
+    "name": "proper_prefix_only",
+    "input": [
+      ["insert", "apple"],
+      ["startsWith", "app"],
+      ["search", "app"],
+      ["startsWith", "appl"],
+      ["search", "appl"],
+      ["search", "apple"]
+    ],
+    "expected": [null, true, false, true, false, true]
+  },
+  {
+    "name": "shorter_word_inserted_first",
+    "input": [
+      ["insert", "do"],
+      ["insert", "dog"],
+      ["search", "do"],
+      ["search", "dog"],
+      ["startsWith", "do"],
+      ["startsWith", "dog"],
+      ["search", "dogs"]
+    ],
+    "expected": [null, null, true, true, true, true, false]
+  },
+  {
+    "name": "duplicate_word",
+    "input": [
+      ["insert", "kitten"],
+      ["insert", "kitten"],
+      ["search", "kitten"],
+      ["search", "kit"],
+      ["startsWith", "kit"],
+      ["insert", "kitten"],
+      ["search", "kitten"]
+    ],
+    "expected": [null, null, true, false, true, null, true]
+  },
+  {
+    "name": "duplicate_word_with_children",
+    "input": [
+      ["insert", "car"],
+      ["insert", "cart"],
+      ["insert", "car"],
+      ["search", "car"],
+      ["search", "cart"],
+      ["startsWith", "cart"],
+      ["search", "ca"]
+    ],
+    "expected": [null, null, null, true, true, true, false]
+  },
+  {
+    "name": "insert_after_missed_search",
+    "input": [
+      ["search", "pear"],
+      ["insert", "pear"],
+      ["search", "pear"],
+      ["startsWith", "pear"],
+      ["search", "pea"],
+      ["startsWith", "pea"]
+    ],
+    "expected": [false, null, true, true, false, true]
+  },
+  {
+    "name": "failed_queries_do_not_extend_a_path",
+    "input": [
+      ["insert", "sun"],
+      ["startsWith", "surf"],
+      ["startsWith", "sur"],
+      ["search", "surf"],
+      ["startsWith", "surf"],
+      ["startsWith", "su"],
+      ["search", "sun"]
+    ],
+    "expected": [null, false, false, false, false, true, true]
+  },
+  {
+    "name": "siblings_then_common_prefix",
+    "input": [
+      ["insert", "car"],
+      ["insert", "cat"],
+      ["startsWith", "ca"],
+      ["search", "ca"],
+      ["insert", "ca"],
+      ["search", "ca"],
+      ["search", "car"],
+      ["search", "cat"]
+    ],
+    "expected": [null, null, true, false, null, true, true, true]
+  },
+  {
+    "name": "word_with_two_children",
+    "input": [
+      ["insert", "an"],
+      ["insert", "and"],
+      ["insert", "ant"],
+      ["search", "an"],
+      ["search", "and"],
+      ["search", "ant"],
+      ["search", "ang"],
+      ["startsWith", "ang"]
+    ],
+    "expected": [null, null, null, true, true, true, false, false]
+  },
+  {
+    "name": "branch_at_last_character",
+    "input": [
+      ["insert", "apple"],
+      ["insert", "apply"],
+      ["startsWith", "appl"],
+      ["search", "appl"],
+      ["search", "apple"],
+      ["search", "apply"],
+      ["startsWith", "appla"]
+    ],
+    "expected": [null, null, true, false, true, true, false]
+  },
+  {
+    "name": "different_length_siblings",
+    "input": [
+      ["insert", "loom"],
+      ["insert", "loop"],
+      ["insert", "loose"],
+      ["startsWith", "loo"],
+      ["search", "loo"],
+      ["startsWith", "loos"],
+      ["search", "loos"],
+      ["search", "loose"],
+      ["search", "lose"]
+    ],
+    "expected": [null, null, null, true, false, true, false, true, false]
+  },
+  {
+    "name": "shared_suffix_only",
+    "input": [
+      ["insert", "bat"],
+      ["insert", "cat"],
+      ["insert", "rat"],
+      ["search", "at"],
+      ["startsWith", "at"],
+      ["search", "bat"],
+      ["search", "cat"],
+      ["search", "rat"]
+    ],
+    "expected": [null, null, null, false, false, true, true, true]
+  },
+  {
+    "name": "separate_root_branches",
+    "input": [
+      ["insert", "map"],
+      ["insert", "sun"],
+      ["startsWith", "ma"],
+      ["startsWith", "su"],
+      ["search", "mun"],
+      ["startsWith", "sa"],
+      ["search", "map"],
+      ["search", "sun"]
+    ],
+    "expected": [null, null, true, true, false, false, true, true]
+  },
+  {
+    "name": "interior_substring",
+    "input": [
+      ["insert", "banana"],
+      ["search", "ana"],
+      ["startsWith", "ana"],
+      ["search", "nan"],
+      ["startsWith", "nan"],
+      ["startsWith", "ban"]
+    ],
+    "expected": [null, false, false, false, false, true]
+  },
+  {
+    "name": "noncontiguous_letters",
+    "input": [
+      ["insert", "abcdef"],
+      ["search", "ace"],
+      ["startsWith", "ace"],
+      ["startsWith", "abc"],
+      ["search", "abc"]
+    ],
+    "expected": [null, false, false, true, false]
+  },
+  {
+    "name": "missing_middle_letter",
+    "input": [
+      ["insert", "planet"],
+      ["search", "plant"],
+      ["startsWith", "plant"],
+      ["startsWith", "plan"],
+      ["insert", "plant"],
+      ["search", "planet"],
+      ["search", "plant"]
+    ],
+    "expected": [null, false, false, true, null, true, true]
+  },
+  {
+    "name": "transposed_letters",
+    "input": [
+      ["insert", "form"],
+      ["search", "from"],
+      ["startsWith", "fro"],
+      ["insert", "from"],
+      ["search", "form"],
+      ["search", "from"],
+      ["startsWith", "fo"],
+      ["startsWith", "fr"]
+    ],
+    "expected": [null, false, false, null, true, true, true, true]
+  },
+  {
+    "name": "extend_an_existing_leaf",
+    "input": [
+      ["insert", "star"],
+      ["startsWith", "starry"],
+      ["search", "starry"],
+      ["insert", "starry"],
+      ["startsWith", "starr"],
+      ["search", "starr"],
+      ["search", "star"],
+      ["search", "starry"]
+    ],
+    "expected": [null, false, false, null, true, false, true, true]
+  },
+  {
+    "name": "increasing_prefix_chain",
+    "input": [
+      ["insert", "a"],
+      ["insert", "ab"],
+      ["insert", "abc"],
+      ["insert", "abcd"],
+      ["search", "a"],
+      ["search", "ab"],
+      ["search", "abc"],
+      ["search", "abcd"],
+      ["startsWith", "abcde"]
+    ],
+    "expected": [null, null, null, null, true, true, true, true, false]
+  },
+  {
+    "name": "decreasing_prefix_chain",
+    "input": [
+      ["insert", "xyz"],
+      ["search", "xy"],
+      ["insert", "xy"],
+      ["search", "x"],
+      ["insert", "x"],
+      ["search", "x"],
+      ["search", "xy"],
+      ["search", "xyz"]
+    ],
+    "expected": [null, false, null, false, null, true, true, true]
+  },
+  {
+    "name": "gaps_in_prefix_chain",
+    "input": [
+      ["insert", "a"],
+      ["insert", "abcd"],
+      ["startsWith", "ab"],
+      ["search", "ab"],
+      ["startsWith", "abc"],
+      ["search", "abc"],
+      ["insert", "ab"],
+      ["search", "ab"],
+      ["search", "abc"],
+      ["search", "abcd"]
+    ],
+    "expected": [null, null, true, false, true, false, null, true, false, true]
+  },
+  {
+    "name": "repeated_character_depths",
+    "input": [
+      ["insert", "aaaa"],
+      ["startsWith", "a"],
+      ["search", "a"],
+      ["search", "aaa"],
+      ["insert", "aa"],
+      ["search", "aa"],
+      ["search", "aaa"],
+      ["search", "aaaa"],
+      ["startsWith", "aaaaa"]
+    ],
+    "expected": [null, true, false, false, null, true, false, true, false]
+  },
+  {
+    "name": "repeated_letter_in_middle",
+    "input": [
+      ["insert", "book"],
+      ["search", "bok"],
+      ["startsWith", "bok"],
+      ["search", "boook"],
+      ["startsWith", "booo"],
+      ["search", "book"],
+      ["startsWith", "boo"]
+    ],
+    "expected": [null, false, false, false, false, true, true]
+  },
+  {
+    "name": "overlapping_repetitions",
+    "input": [
+      ["insert", "ababab"],
+      ["startsWith", "abab"],
+      ["search", "abab"],
+      ["startsWith", "baba"],
+      ["insert", "baba"],
+      ["search", "baba"],
+      ["search", "ababab"]
+    ],
+    "expected": [null, true, false, false, null, true, true]
+  },
+  {
+    "name": "entire_alphabet",
+    "input": [
+      ["insert", "abcdefghijklmnopqrstuvwxyz"],
+      ["startsWith", "abcdefghijklm"],
+      ["search", "abcdefghijklm"],
+      ["search", "abcdefghijklmnopqrstuvwxyz"],
+      ["startsWith", "xyz"]
+    ],
+    "expected": [null, true, false, true, false]
+  },
+  {
+    "name": "first_and_last_letters",
+    "input": [
+      ["insert", "aa"],
+      ["insert", "az"],
+      ["insert", "za"],
+      ["insert", "zz"],
+      ["startsWith", "a"],
+      ["startsWith", "z"],
+      ["search", "a"],
+      ["search", "z"],
+      ["search", "az"],
+      ["search", "za"],
+      ["search", "aa"],
+      ["search", "zz"]
+    ],
+    "expected": [null, null, null, null, true, true, false, false, true, true, true, true]
+  },
+  {
+    "name": "reversed_words_on_distinct_paths",
+    "input": [
+      ["insert", "live"],
+      ["search", "evil"],
+      ["startsWith", "ev"],
+      ["insert", "evil"],
+      ["search", "live"],
+      ["search", "evil"],
+      ["startsWith", "li"],
+      ["startsWith", "ev"]
+    ],
+    "expected": [null, false, false, null, true, true, true, true]
+  },
+  {
+    "name": "return_to_earlier_branch",
+    "input": [
+      ["insert", "cap"],
+      ["insert", "red"],
+      ["insert", "cup"],
+      ["insert", "cape"],
+      ["search", "cap"],
+      ["search", "cape"],
+      ["search", "cup"],
+      ["search", "red"],
+      ["startsWith", "ca"],
+      ["startsWith", "cu"]
+    ],
+    "expected": [null, null, null, null, true, true, true, true, true, true]
+  },
+  {
+    "name": "deep_common_stem",
+    "input": [
+      ["insert", "transmit"],
+      ["insert", "transmission"],
+      ["insert", "transfer"],
+      ["startsWith", "trans"],
+      ["search", "trans"],
+      ["startsWith", "transmi"],
+      ["search", "transmit"],
+      ["search", "transmission"],
+      ["search", "transfer"],
+      ["startsWith", "translate"]
+    ],
+    "expected": [null, null, null, true, false, true, true, true, true, false]
+  },
+  {
+    "name": "unrelated_prefix_after_miss",
+    "input": [
+      ["insert", "bell"],
+      ["search", "bed"],
+      ["startsWith", "bed"],
+      ["insert", "bee"],
+      ["startsWith", "bed"],
+      ["search", "bee"],
+      ["search", "bell"],
+      ["startsWith", "be"]
+    ],
+    "expected": [null, false, false, null, false, true, true, true]
+  },
+  {
+    "name": "nested_branches",
+    "input": [
+      ["insert", "tea"],
+      ["insert", "ten"],
+      ["insert", "to"],
+      ["insert", "inn"],
+      ["search", "te"],
+      ["startsWith", "te"],
+      ["search", "t"],
+      ["startsWith", "t"],
+      ["search", "in"],
+      ["startsWith", "in"],
+      ["search", "inn"],
+      ["search", "ten"],
+      ["search", "tea"],
+      ["search", "to"]
+    ],
+    "expected": [null, null, null, null, false, true, false, true, false, true, true, true, true, true]
+  },
+  {
+    "name": "word_with_several_endings",
+    "input": [
+      ["insert", "walked"],
+      ["insert", "walking"],
+      ["insert", "walker"],
+      ["search", "walk"],
+      ["startsWith", "walk"],
+      ["insert", "walk"],
+      ["search", "walk"],
+      ["search", "walked"],
+      ["search", "walker"],
+      ["search", "walking"],
+      ["startsWith", "walks"]
+    ],
+    "expected": [null, null, null, false, true, null, true, true, true, true, false]
+  },
+  {
+    "name": "concatenated_words",
+    "input": [
+      ["insert", "foo"],
+      ["insert", "bar"],
+      ["search", "foobar"],
+      ["startsWith", "foobar"],
+      ["insert", "foobar"],
+      ["search", "foo"],
+      ["search", "bar"],
+      ["search", "foobar"]
+    ],
+    "expected": [null, null, false, false, null, true, true, true]
+  },
+  {
+    "name": "no_path_between_siblings",
+    "input": [
+      ["insert", "abcd"],
+      ["insert", "abef"],
+      ["startsWith", "abc"],
+      ["startsWith", "abe"],
+      ["search", "abcf"],
+      ["startsWith", "abed"],
+      ["search", "abcd"],
+      ["search", "abef"]
+    ],
+    "expected": [null, null, true, true, false, false, true, true]
+  },
+  {
+    "name": "insert_missing_branch_after_divergence",
+    "input": [
+      ["insert", "north"],
+      ["insert", "notch"],
+      ["startsWith", "nor"],
+      ["startsWith", "not"],
+      ["startsWith", "nov"],
+      ["insert", "nova"],
+      ["startsWith", "nov"],
+      ["search", "nova"],
+      ["search", "north"],
+      ["search", "notch"]
+    ],
+    "expected": [null, null, true, true, false, null, true, true, true, true]
+  },
+  {
+    "name": "reinsert_longer_word_after_prefix",
+    "input": [
+      ["insert", "fishery"],
+      ["insert", "fish"],
+      ["insert", "fishery"],
+      ["search", "fish"],
+      ["search", "fisher"],
+      ["startsWith", "fisher"],
+      ["search", "fishery"]
+    ],
+    "expected": [null, null, null, true, false, true, true]
+  },
+  {
+    "name": "one_letter_shared_by_many_words",
+    "input": [
+      ["insert", "i"],
+      ["insert", "in"],
+      ["insert", "is"],
+      ["insert", "it"],
+      ["insert", "if"],
+      ["search", "i"],
+      ["search", "in"],
+      ["search", "is"],
+      ["search", "it"],
+      ["search", "if"],
+      ["startsWith", "im"],
+      ["search", "im"]
+    ],
+    "expected": [null, null, null, null, null, true, true, true, true, true, false, false]
+  }
+]
