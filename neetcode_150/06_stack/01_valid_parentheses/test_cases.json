@@ -1,0 +1,202 @@
+[
+  {
+    "name": "example_square_pair",
+    "input": "[]",
+    "expected": true
+  },
+  {
+    "name": "example_nested_pairs",
+    "input": "([{}])",
+    "expected": true
+  },
+  {
+    "name": "example_crossed_pairs",
+    "input": "[(])",
+    "expected": false
+  },
+  {
+    "name": "round_pair",
+    "input": "()",
+    "expected": true
+  },
+  {
+    "name": "curly_pair",
+    "input": "{}",
+    "expected": true
+  },
+  {
+    "name": "adjacent_pairs",
+    "input": "()[]{}",
+    "expected": true
+  },
+  {
+    "name": "repeated_square_pairs",
+    "input": "[][][][]",
+    "expected": true
+  },
+  {
+    "name": "nested_round_pairs",
+    "input": "(((())))",
+    "expected": true
+  },
+  {
+    "name": "nested_square_pairs",
+    "input": "[[[[]]]]",
+    "expected": true
+  },
+  {
+    "name": "nested_curly_pairs",
+    "input": "{{{}}}",
+    "expected": true
+  },
+  {
+    "name": "square_around_round",
+    "input": "[()]",
+    "expected": true
+  },
+  {
+    "name": "curly_around_square_and_round",
+    "input": "{[()]}",
+    "expected": true
+  },
+  {
+    "name": "siblings_inside_round",
+    "input": "([]{})",
+    "expected": true
+  },
+  {
+    "name": "several_nested_groups",
+    "input": "([]){}[({})]",
+    "expected": true
+  },
+  {
+    "name": "multiple_branches",
+    "input": "{[(){}]([][])}",
+    "expected": true
+  },
+  {
+    "name": "deep_mixed_nesting",
+    "input": "([{([{([{()}])}])}])",
+    "expected": true
+  },
+  {
+    "name": "single_open_round",
+    "input": "(",
+    "expected": false
+  },
+  {
+    "name": "single_open_square",
+    "input": "[",
+    "expected": false
+  },
+  {
+    "name": "single_open_curly",
+    "input": "{",
+    "expected": false
+  },
+  {
+    "name": "single_close_round",
+    "input": ")",
+    "expected": false
+  },
+  {
+    "name": "single_close_square",
+    "input": "]",
+    "expected": false
+  },
+  {
+    "name": "single_close_curly",
+    "input": "}",
+    "expected": false
+  },
+  {
+    "name": "only_openers",
+    "input": "([{[",
+    "expected": false
+  },
+  {
+    "name": "only_closers",
+    "input": "}])]",
+    "expected": false
+  },
+  {
+    "name": "round_closed_by_square",
+    "input": "(]",
+    "expected": false
+  },
+  {
+    "name": "round_closed_by_curly",
+    "input": "(}",
+    "expected": false
+  },
+  {
+    "name": "square_closed_by_round",
+    "input": "[)",
+    "expected": false
+  },
+  {
+    "name": "square_closed_by_curly",
+    "input": "[}",
+    "expected": false
+  },
+  {
+    "name": "curly_closed_by_round",
+    "input": "{)",
+    "expected": false
+  },
+  {
+    "name": "curly_closed_by_square",
+    "input": "{]",
+    "expected": false
+  },
+  {
+    "name": "reversed_pair",
+    "input": ")(",
+    "expected": false
+  },
+  {
+    "name": "reversed_pairs_between_groups",
+    "input": "()][][{}",
+    "expected": false
+  },
+  {
+    "name": "extra_closer_after_valid_group",
+    "input": "([])]",
+    "expected": false
+  },
+  {
+    "name": "unclosed_outer_pair",
+    "input": "{[()]",
+    "expected": false
+  },
+  {
+    "name": "unclosed_after_valid_group",
+    "input": "{}[](",
+    "expected": false
+  },
+  {
+    "name": "two_unclosed_openers",
+    "input": "[({})[",
+    "expected": false
+  },
+  {
+    "name": "crossed_inside_outer_pair",
+    "input": "{([)]}",
+    "expected": false
+  },
+  {
+    "name": "crossed_after_valid_prefix",
+    "input": "()[]{(})",
+    "expected": false
+  },
+  {
+    "name": "unmatched_before_balanced_suffix",
+    "input": "}(())[]",
+    "expected": false
+  },
+  {
+    "name": "outer_mismatch_after_inner_pairs",
+    "input": "[({}[])()}",
+    "expected": false
+  }
+]

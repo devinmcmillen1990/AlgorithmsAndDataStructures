@@ -8,3 +8,6 @@
 - [Two Pointers](./02_two_pointer/README.md)
 - [Sliding Window](./03_sliding_window/README.md)
 - [Binary Search](./04_binary_search/README.md)
+- [Linked List](./05_linked_list/README.md)
+- [Stack](./06_stack/README.md)
+- [Trees](./07_trees/README.md)
