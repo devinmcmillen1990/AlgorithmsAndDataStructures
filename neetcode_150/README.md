@@ -12,3 +12,4 @@
 - [Stack](./06_stack/README.md)
 - [Trees](./07_trees/README.md)
 - [Tries](./08_tries/README.md)
+- [Backtracking](./09_backtracking/README.md)
