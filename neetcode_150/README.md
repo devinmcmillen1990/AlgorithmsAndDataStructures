@@ -13,3 +13,4 @@
 - [Trees](./07_trees/README.md)
 - [Tries](./08_tries/README.md)
 - [Backtracking](./09_backtracking/README.md)
+- [Heap / Priority Queue](./10_heap_priority_queue/README.md)

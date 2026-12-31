@@ -1,0 +1,282 @@
+[
+  {
+    "name": "example_repeated_threes",
+    "input_k": 3,
+    "input_nums": [1, 2, 3, 3],
+    "input_additions": [3, 5, 6, 7, 8],
+    "expected": [3, 3, 3, 5, 6]
+  },
+  {
+    "name": "below_equal_and_above_cutoff",
+    "input_k": 3,
+    "input_nums": [4, 5, 8, 2],
+    "input_additions": [3, 4, 5, 10, 9],
+    "expected": [4, 4, 5, 5, 8]
+  },
+  {
+    "name": "empty_initial_stream",
+    "input_k": 1,
+    "input_nums": [],
+    "input_additions": [-5, -9, 0, 6, 6, 4],
+    "expected": [-5, -5, 0, 6, 6, 6]
+  },
+  {
+    "name": "empty_then_minimum",
+    "input_k": 1,
+    "input_nums": [],
+    "input_additions": [-1000],
+    "expected": [-1000]
+  },
+  {
+    "name": "empty_then_maximum",
+    "input_k": 1,
+    "input_nums": [],
+    "input_additions": [1000, 0, -1000, 1000],
+    "expected": [1000, 1000, 1000, 1000]
+  },
+  {
+    "name": "track_running_maximum",
+    "input_k": 1,
+    "input_nums": [2, 9, 3],
+    "input_additions": [1, 9, 10, 5, 11],
+    "expected": [9, 9, 10, 10, 11]
+  },
+  {
+    "name": "maximum_stays_negative",
+    "input_k": 1,
+    "input_nums": [-8, -3, -10],
+    "input_additions": [-9, -2, -7, -1],
+    "expected": [-3, -2, -2, -1]
+  },
+  {
+    "name": "maximum_appears_last",
+    "input_k": 1,
+    "input_nums": [0],
+    "input_additions": [-1, -3, 0, 1000],
+    "expected": [0, 0, 0, 1000]
+  },
+  {
+    "name": "first_add_completes_pair",
+    "input_k": 2,
+    "input_nums": [4],
+    "input_additions": [1, 8, 3, 7],
+    "expected": [1, 4, 4, 7]
+  },
+  {
+    "name": "first_add_completes_triple",
+    "input_k": 3,
+    "input_nums": [10, 2],
+    "input_additions": [5, 1, 3, 6],
+    "expected": [2, 2, 3, 5]
+  },
+  {
+    "name": "first_add_is_smallest",
+    "input_k": 4,
+    "input_nums": [6, 9, 7],
+    "input_additions": [-10, 0, 8, 12],
+    "expected": [-10, 0, 6, 7]
+  },
+  {
+    "name": "first_add_is_largest",
+    "input_k": 4,
+    "input_nums": [3, -2, 6],
+    "input_additions": [10, 8, 7, 5],
+    "expected": [-2, 3, 6, 6]
+  },
+  {
+    "name": "first_add_ties_existing_value",
+    "input_k": 3,
+    "input_nums": [8, 1],
+    "input_additions": [1, 8, 8],
+    "expected": [1, 1, 8]
+  },
+  {
+    "name": "first_add_completes_negative_stream",
+    "input_k": 5,
+    "input_nums": [-3, -8, -2, -9],
+    "input_additions": [-7, -4, -6, -1],
+    "expected": [-9, -8, -7, -6]
+  },
+  {
+    "name": "single_update_at_full_size",
+    "input_k": 3,
+    "input_nums": [6, 4, 8],
+    "input_additions": [7],
+    "expected": [6]
+  },
+  {
+    "name": "rank_equals_initial_length",
+    "input_k": 5,
+    "input_nums": [9, 1, 7, 5, 3],
+    "input_additions": [0, 2, 4, 6, 8],
+    "expected": [1, 2, 3, 4, 5]
+  },
+  {
+    "name": "ascending_initial_values",
+    "input_k": 3,
+    "input_nums": [1, 2, 3, 4, 5],
+    "input_additions": [6, 7, 8, 9],
+    "expected": [4, 5, 6, 7]
+  },
+  {
+    "name": "descending_initial_values",
+    "input_k": 3,
+    "input_nums": [5, 4, 3, 2, 1],
+    "input_additions": [0, 2, 4, 6],
+    "expected": [3, 3, 4, 4]
+  },
+  {
+    "name": "descending_arrivals",
+    "input_k": 4,
+    "input_nums": [2, 5, 6, 1],
+    "input_additions": [10, 9, 8, 7, 6, 5, 4],
+    "expected": [2, 5, 6, 7, 7, 7, 7]
+  },
+  {
+    "name": "alternating_high_and_low",
+    "input_k": 3,
+    "input_nums": [0, 5, -2],
+    "input_additions": [10, -10, 11, -11, 12, -12],
+    "expected": [0, 0, 5, 5, 10, 10]
+  },
+  {
+    "name": "all_values_identical",
+    "input_k": 4,
+    "input_nums": [7, 7, 7, 7],
+    "input_additions": [7, 7, 7, 7],
+    "expected": [7, 7, 7, 7]
+  },
+  {
+    "name": "all_zeroes",
+    "input_k": 2,
+    "input_nums": [0, 0, 0],
+    "input_additions": [0, 0, 0],
+    "expected": [0, 0, 0]
+  },
+  {
+    "name": "duplicate_maxima_count_separately",
+    "input_k": 2,
+    "input_nums": [1, 2, 3, 3],
+    "input_additions": [1, 3, 4, 4],
+    "expected": [3, 3, 3, 4]
+  },
+  {
+    "name": "repeated_cutoff_then_larger",
+    "input_k": 3,
+    "input_nums": [9, 4, 4, 4, 1],
+    "input_additions": [4, 4, 5, 6, 7],
+    "expected": [4, 4, 4, 5, 6]
+  },
+  {
+    "name": "duplicate_arrivals_fill_top_k",
+    "input_k": 4,
+    "input_nums": [1, 2, 3, 4],
+    "input_additions": [10, 10, 10, 10, 10],
+    "expected": [2, 3, 4, 10, 10]
+  },
+  {
+    "name": "replace_one_tied_minimum_at_a_time",
+    "input_k": 4,
+    "input_nums": [1, 1, 1, 9],
+    "input_additions": [2, 3, 4, 5],
+    "expected": [1, 1, 2, 3]
+  },
+  {
+    "name": "all_updates_below_cutoff",
+    "input_k": 3,
+    "input_nums": [10, 20, 30, 40, 50],
+    "input_additions": [-10, 0, 10, 29],
+    "expected": [30, 30, 30, 30]
+  },
+  {
+    "name": "all_updates_equal_cutoff",
+    "input_k": 2,
+    "input_nums": [12, 4, 6, 2],
+    "input_additions": [6, 6, 6, 6],
+    "expected": [6, 6, 6, 6]
+  },
+  {
+    "name": "all_updates_raise_cutoff",
+    "input_k": 2,
+    "input_nums": [0, 1],
+    "input_additions": [2, 3, 4, 5, 6],
+    "expected": [1, 2, 3, 4, 5]
+  },
+  {
+    "name": "mixed_signs_cross_zero",
+    "input_k": 3,
+    "input_nums": [-5, -2, 1, -8],
+    "input_additions": [-3, 0, 2, 4],
+    "expected": [-3, -2, 0, 1]
+  },
+  {
+    "name": "zero_is_initial_cutoff",
+    "input_k": 3,
+    "input_nums": [-4, 0, 7, 3],
+    "input_additions": [0, -1, 1, 5],
+    "expected": [0, 0, 1, 3]
+  },
+  {
+    "name": "negative_values_with_ties",
+    "input_k": 3,
+    "input_nums": [-1, -4, -5, -4],
+    "input_additions": [-4, -2, -2, -3, -1],
+    "expected": [-4, -4, -2, -2, -2]
+  },
+  {
+    "name": "negative_increasing_values",
+    "input_k": 2,
+    "input_nums": [-9, -8],
+    "input_additions": [-7, -6, -5, -4],
+    "expected": [-8, -7, -6, -5]
+  },
+  {
+    "name": "opposite_limits",
+    "input_k": 2,
+    "input_nums": [-1000, 1000],
+    "input_additions": [-1000, 0, 1000, -999],
+    "expected": [-1000, 0, 1000, 1000]
+  },
+  {
+    "name": "minimum_replaced_by_maximum",
+    "input_k": 3,
+    "input_nums": [-1000, -1000, -1000],
+    "input_additions": [1000, 1000, 1000],
+    "expected": [-1000, -1000, 1000]
+  },
+  {
+    "name": "maximum_already_fills_heap",
+    "input_k": 3,
+    "input_nums": [1000, 1000, 1000, -1000],
+    "input_additions": [999, 1000, -1000],
+    "expected": [1000, 1000, 1000]
+  },
+  {
+    "name": "near_integer_limits",
+    "input_k": 4,
+    "input_nums": [999, -1000, -999, 1000, 0],
+    "input_additions": [998, 999, 1000, -998],
+    "expected": [0, 998, 999, 999]
+  },
+  {
+    "name": "unsorted_initial_stream",
+    "input_k": 5,
+    "input_nums": [8, -2, 0, 6, 2, 10, 4, 1],
+    "input_additions": [9, 3, 12, 11, 7],
+    "expected": [4, 4, 6, 8, 8]
+  },
+  {
+    "name": "many_values_before_first_update",
+    "input_k": 2,
+    "input_nums": [14, 3, 9, 0, 1, 14, 18, 5, 7, 2, 4, 11],
+    "input_additions": [16, 15, 18, 19],
+    "expected": [16, 16, 18, 18]
+  },
+  {
+    "name": "long_mixed_sequence",
+    "input_k": 6,
+    "input_nums": [8, 3, 10, 3, -4, 6, 8],
+    "input_additions": [0, 4, 3, 9, -5, 12, 12, 11, 6, 14, -7, 11, 15, 20, 0],
+    "expected": [3, 3, 3, 4, 4, 6, 8, 8, 8, 9, 9, 10, 11, 11, 11]
+  }
+]
