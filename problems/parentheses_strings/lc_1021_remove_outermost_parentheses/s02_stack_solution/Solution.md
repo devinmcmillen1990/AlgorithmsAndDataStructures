@@ -1,4 +1,4 @@
-# 1. Stack Solution
+# 2. Stack Solution
 
 [Back to Problem](../LC_1021_RemoveOutermostParentheses.md)
 

@@ -35,7 +35,7 @@ class Solution:
 
 ## Space Complexity
 
-<strong>O(h)</strong>, where 'h' is the maximum nesting depth; O(n) in the worst case
+`O(1)` extra space. The algorithm only keeps two counters.
 
 ## Categories
 
@@ -43,3 +43,5 @@ class Solution:
     <li>Array</li>
     <li>Strings</li>
 </ul>
+
+[Back to Problem](../LC_921_MinimumAddToMakeParenthesesValid.md)
