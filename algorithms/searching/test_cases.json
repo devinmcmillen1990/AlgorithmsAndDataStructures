@@ -1,0 +1,794 @@
+[
+  {
+    "name": "empty_1",
+    "input": [],
+    "target": 1,
+    "expected": -1
+  },
+  {
+    "name": "single_6",
+    "input": [7],
+    "target": 6,
+    "expected": -1
+  },
+  {
+    "name": "single_7",
+    "input": [7],
+    "target": 7,
+    "expected": 0
+  },
+  {
+    "name": "single_8",
+    "input": [7],
+    "target": 8,
+    "expected": -1
+  },
+  {
+    "name": "single_3",
+    "input": [7],
+    "target": 3,
+    "expected": -1
+  },
+  {
+    "name": "zero_-1",
+    "input": [0],
+    "target": -1,
+    "expected": -1
+  },
+  {
+    "name": "zero_0",
+    "input": [0],
+    "target": 0,
+    "expected": 0
+  },
+  {
+    "name": "zero_1",
+    "input": [0],
+    "target": 1,
+    "expected": -1
+  },
+  {
+    "name": "zero_3",
+    "input": [0],
+    "target": 3,
+    "expected": -1
+  },
+  {
+    "name": "pair_0",
+    "input": [1, 5],
+    "target": 0,
+    "expected": -1
+  },
+  {
+    "name": "pair_1",
+    "input": [1, 5],
+    "target": 1,
+    "expected": 0
+  },
+  {
+    "name": "pair_5",
+    "input": [1, 5],
+    "target": 5,
+    "expected": 1
+  },
+  {
+    "name": "pair_6",
+    "input": [1, 5],
+    "target": 6,
+    "expected": -1
+  },
+  {
+    "name": "pair_3",
+    "input": [1, 5],
+    "target": 3,
+    "expected": -1
+  },
+  {
+    "name": "ascending_-4",
+    "input": [-3, 0, 1, 7, 10],
+    "target": -4,
+    "expected": -1
+  },
+  {
+    "name": "ascending_-3",
+    "input": [-3, 0, 1, 7, 10],
+    "target": -3,
+    "expected": 0
+  },
+  {
+    "name": "ascending_1",
+    "input": [-3, 0, 1, 7, 10],
+    "target": 1,
+    "expected": 2
+  },
+  {
+    "name": "ascending_10",
+    "input": [-3, 0, 1, 7, 10],
+    "target": 10,
+    "expected": 4
+  },
+  {
+    "name": "ascending_11",
+    "input": [-3, 0, 1, 7, 10],
+    "target": 11,
+    "expected": -1
+  },
+  {
+    "name": "ascending_3",
+    "input": [-3, 0, 1, 7, 10],
+    "target": 3,
+    "expected": -1
+  },
+  {
+    "name": "descending_-5",
+    "input": [-4, 0, 1, 3, 5, 8, 9],
+    "target": -5,
+    "expected": -1
+  },
+  {
+    "name": "descending_-4",
+    "input": [-4, 0, 1, 3, 5, 8, 9],
+    "target": -4,
+    "expected": 0
+  },
+  {
+    "name": "descending_3",
+    "input": [-4, 0, 1, 3, 5, 8, 9],
+    "target": 3,
+    "expected": 3
+  },
+  {
+    "name": "descending_9",
+    "input": [-4, 0, 1, 3, 5, 8, 9],
+    "target": 9,
+    "expected": 6
+  },
+  {
+    "name": "descending_10",
+    "input": [-4, 0, 1, 3, 5, 8, 9],
+    "target": 10,
+    "expected": -1
+  },
+  {
+    "name": "identical_6",
+    "input": [7, 7, 7, 7, 7],
+    "target": 6,
+    "expected": -1
+  },
+  {
+    "name": "identical_7",
+    "input": [7, 7, 7, 7, 7],
+    "target": 7,
+    "expected": 0
+  },
+  {
+    "name": "identical_8",
+    "input": [7, 7, 7, 7, 7],
+    "target": 8,
+    "expected": -1
+  },
+  {
+    "name": "identical_3",
+    "input": [7, 7, 7, 7, 7],
+    "target": 3,
+    "expected": -1
+  },
+  {
+    "name": "zeroes_-1",
+    "input": [0, 0, 0],
+    "target": -1,
+    "expected": -1
+  },
+  {
+    "name": "zeroes_0",
+    "input": [0, 0, 0],
+    "target": 0,
+    "expected": 0
+  },
+  {
+    "name": "zeroes_1",
+    "input": [0, 0, 0],
+    "target": 1,
+    "expected": -1
+  },
+  {
+    "name": "zeroes_3",
+    "input": [0, 0, 0],
+    "target": 3,
+    "expected": -1
+  },
+  {
+    "name": "negative_-9",
+    "input": [-8, -8, -5, -3, -1],
+    "target": -9,
+    "expected": -1
+  },
+  {
+    "name": "negative_-8",
+    "input": [-8, -8, -5, -3, -1],
+    "target": -8,
+    "expected": 0
+  },
+  {
+    "name": "negative_-5",
+    "input": [-8, -8, -5, -3, -1],
+    "target": -5,
+    "expected": 2
+  },
+  {
+    "name": "negative_-1",
+    "input": [-8, -8, -5, -3, -1],
+    "target": -1,
+    "expected": 4
+  },
+  {
+    "name": "negative_0",
+    "input": [-8, -8, -5, -3, -1],
+    "target": 0,
+    "expected": -1
+  },
+  {
+    "name": "negative_3",
+    "input": [-8, -8, -5, -3, -1],
+    "target": 3,
+    "expected": -1
+  },
+  {
+    "name": "mixed_-10",
+    "input": [-9, -3, -2, 0, 0, 7, 7],
+    "target": -10,
+    "expected": -1
+  },
+  {
+    "name": "mixed_-9",
+    "input": [-9, -3, -2, 0, 0, 7, 7],
+    "target": -9,
+    "expected": 0
+  },
+  {
+    "name": "mixed_0",
+    "input": [-9, -3, -2, 0, 0, 7, 7],
+    "target": 0,
+    "expected": 3
+  },
+  {
+    "name": "mixed_7",
+    "input": [-9, -3, -2, 0, 0, 7, 7],
+    "target": 7,
+    "expected": 5
+  },
+  {
+    "name": "mixed_8",
+    "input": [-9, -3, -2, 0, 0, 7, 7],
+    "target": 8,
+    "expected": -1
+  },
+  {
+    "name": "mixed_3",
+    "input": [-9, -3, -2, 0, 0, 7, 7],
+    "target": 3,
+    "expected": -1
+  },
+  {
+    "name": "repeat_first_0",
+    "input": [1, 1, 3, 4, 5, 6, 7],
+    "target": 0,
+    "expected": -1
+  },
+  {
+    "name": "repeat_first_1",
+    "input": [1, 1, 3, 4, 5, 6, 7],
+    "target": 1,
+    "expected": 0
+  },
+  {
+    "name": "repeat_first_4",
+    "input": [1, 1, 3, 4, 5, 6, 7],
+    "target": 4,
+    "expected": 3
+  },
+  {
+    "name": "repeat_first_7",
+    "input": [1, 1, 3, 4, 5, 6, 7],
+    "target": 7,
+    "expected": 6
+  },
+  {
+    "name": "repeat_first_8",
+    "input": [1, 1, 3, 4, 5, 6, 7],
+    "target": 8,
+    "expected": -1
+  },
+  {
+    "name": "repeat_first_3",
+    "input": [1, 1, 3, 4, 5, 6, 7],
+    "target": 3,
+    "expected": 2
+  },
+  {
+    "name": "repeat_last_-7",
+    "input": [-6, 2, 9, 9, 9, 9],
+    "target": -7,
+    "expected": -1
+  },
+  {
+    "name": "repeat_last_-6",
+    "input": [-6, 2, 9, 9, 9, 9],
+    "target": -6,
+    "expected": 0
+  },
+  {
+    "name": "repeat_last_9",
+    "input": [-6, 2, 9, 9, 9, 9],
+    "target": 9,
+    "expected": 2
+  },
+  {
+    "name": "repeat_last_10",
+    "input": [-6, 2, 9, 9, 9, 9],
+    "target": 10,
+    "expected": -1
+  },
+  {
+    "name": "repeat_last_3",
+    "input": [-6, 2, 9, 9, 9, 9],
+    "target": 3,
+    "expected": -1
+  },
+  {
+    "name": "long_run_-1",
+    "input": [0, 1, 4, 4, 4, 4, 4, 4, 4, 4, 9],
+    "target": -1,
+    "expected": -1
+  },
+  {
+    "name": "long_run_0",
+    "input": [0, 1, 4, 4, 4, 4, 4, 4, 4, 4, 9],
+    "target": 0,
+    "expected": 0
+  },
+  {
+    "name": "long_run_4",
+    "input": [0, 1, 4, 4, 4, 4, 4, 4, 4, 4, 9],
+    "target": 4,
+    "expected": 2
+  },
+  {
+    "name": "long_run_9",
+    "input": [0, 1, 4, 4, 4, 4, 4, 4, 4, 4, 9],
+    "target": 9,
+    "expected": 10
+  },
+  {
+    "name": "long_run_10",
+    "input": [0, 1, 4, 4, 4, 4, 4, 4, 4, 4, 9],
+    "target": 10,
+    "expected": -1
+  },
+  {
+    "name": "long_run_3",
+    "input": [0, 1, 4, 4, 4, 4, 4, 4, 4, 4, 9],
+    "target": 3,
+    "expected": -1
+  },
+  {
+    "name": "blocks_-1",
+    "input": [0, 1, 2, 2, 2, 2, 6, 7, 8, 9, 10],
+    "target": -1,
+    "expected": -1
+  },
+  {
+    "name": "blocks_0",
+    "input": [0, 1, 2, 2, 2, 2, 6, 7, 8, 9, 10],
+    "target": 0,
+    "expected": 0
+  },
+  {
+    "name": "blocks_2",
+    "input": [0, 1, 2, 2, 2, 2, 6, 7, 8, 9, 10],
+    "target": 2,
+    "expected": 2
+  },
+  {
+    "name": "blocks_10",
+    "input": [0, 1, 2, 2, 2, 2, 6, 7, 8, 9, 10],
+    "target": 10,
+    "expected": 10
+  },
+  {
+    "name": "blocks_11",
+    "input": [0, 1, 2, 2, 2, 2, 6, 7, 8, 9, 10],
+    "target": 11,
+    "expected": -1
+  },
+  {
+    "name": "blocks_3",
+    "input": [0, 1, 2, 2, 2, 2, 6, 7, 8, 9, 10],
+    "target": 3,
+    "expected": -1
+  },
+  {
+    "name": "two_keys_0",
+    "input": [1, 1, 1, 1, 5, 5, 5, 5],
+    "target": 0,
+    "expected": -1
+  },
+  {
+    "name": "two_keys_1",
+    "input": [1, 1, 1, 1, 5, 5, 5, 5],
+    "target": 1,
+    "expected": 0
+  },
+  {
+    "name": "two_keys_5",
+    "input": [1, 1, 1, 1, 5, 5, 5, 5],
+    "target": 5,
+    "expected": 4
+  },
+  {
+    "name": "two_keys_6",
+    "input": [1, 1, 1, 1, 5, 5, 5, 5],
+    "target": 6,
+    "expected": -1
+  },
+  {
+    "name": "two_keys_3",
+    "input": [1, 1, 1, 1, 5, 5, 5, 5],
+    "target": 3,
+    "expected": -1
+  },
+  {
+    "name": "small_tail_0",
+    "input": [1, 2, 3, 4, 5, 6],
+    "target": 0,
+    "expected": -1
+  },
+  {
+    "name": "small_tail_1",
+    "input": [1, 2, 3, 4, 5, 6],
+    "target": 1,
+    "expected": 0
+  },
+  {
+    "name": "small_tail_4",
+    "input": [1, 2, 3, 4, 5, 6],
+    "target": 4,
+    "expected": 3
+  },
+  {
+    "name": "small_tail_6",
+    "input": [1, 2, 3, 4, 5, 6],
+    "target": 6,
+    "expected": 5
+  },
+  {
+    "name": "small_tail_7",
+    "input": [1, 2, 3, 4, 5, 6],
+    "target": 7,
+    "expected": -1
+  },
+  {
+    "name": "small_tail_3",
+    "input": [1, 2, 3, 4, 5, 6],
+    "target": 3,
+    "expected": 2
+  },
+  {
+    "name": "large_head_0",
+    "input": [1, 2, 4, 7, 11, 13, 30],
+    "target": 0,
+    "expected": -1
+  },
+  {
+    "name": "large_head_1",
+    "input": [1, 2, 4, 7, 11, 13, 30],
+    "target": 1,
+    "expected": 0
+  },
+  {
+    "name": "large_head_7",
+    "input": [1, 2, 4, 7, 11, 13, 30],
+    "target": 7,
+    "expected": 3
+  },
+  {
+    "name": "large_head_30",
+    "input": [1, 2, 4, 7, 11, 13, 30],
+    "target": 30,
+    "expected": 6
+  },
+  {
+    "name": "large_head_31",
+    "input": [1, 2, 4, 7, 11, 13, 30],
+    "target": 31,
+    "expected": -1
+  },
+  {
+    "name": "large_head_3",
+    "input": [1, 2, 4, 7, 11, 13, 30],
+    "target": 3,
+    "expected": -1
+  },
+  {
+    "name": "mountain_0",
+    "input": [1, 1, 2, 2, 3, 3, 4, 4, 5],
+    "target": 0,
+    "expected": -1
+  },
+  {
+    "name": "mountain_1",
+    "input": [1, 1, 2, 2, 3, 3, 4, 4, 5],
+    "target": 1,
+    "expected": 0
+  },
+  {
+    "name": "mountain_3",
+    "input": [1, 1, 2, 2, 3, 3, 4, 4, 5],
+    "target": 3,
+    "expected": 4
+  },
+  {
+    "name": "mountain_5",
+    "input": [1, 1, 2, 2, 3, 3, 4, 4, 5],
+    "target": 5,
+    "expected": 8
+  },
+  {
+    "name": "mountain_6",
+    "input": [1, 1, 2, 2, 3, 3, 4, 4, 5],
+    "target": 6,
+    "expected": -1
+  },
+  {
+    "name": "valley_-1",
+    "input": [0, 1, 5, 6, 8, 9, 9],
+    "target": -1,
+    "expected": -1
+  },
+  {
+    "name": "valley_0",
+    "input": [0, 1, 5, 6, 8, 9, 9],
+    "target": 0,
+    "expected": 0
+  },
+  {
+    "name": "valley_6",
+    "input": [0, 1, 5, 6, 8, 9, 9],
+    "target": 6,
+    "expected": 3
+  },
+  {
+    "name": "valley_9",
+    "input": [0, 1, 5, 6, 8, 9, 9],
+    "target": 9,
+    "expected": 5
+  },
+  {
+    "name": "valley_10",
+    "input": [0, 1, 5, 6, 8, 9, 9],
+    "target": 10,
+    "expected": -1
+  },
+  {
+    "name": "valley_3",
+    "input": [0, 1, 5, 6, 8, 9, 9],
+    "target": 3,
+    "expected": -1
+  },
+  {
+    "name": "squares_0",
+    "input": [1, 4, 9, 16, 25, 36, 49, 64, 81, 100],
+    "target": 0,
+    "expected": -1
+  },
+  {
+    "name": "squares_1",
+    "input": [1, 4, 9, 16, 25, 36, 49, 64, 81, 100],
+    "target": 1,
+    "expected": 0
+  },
+  {
+    "name": "squares_36",
+    "input": [1, 4, 9, 16, 25, 36, 49, 64, 81, 100],
+    "target": 36,
+    "expected": 5
+  },
+  {
+    "name": "squares_100",
+    "input": [1, 4, 9, 16, 25, 36, 49, 64, 81, 100],
+    "target": 100,
+    "expected": 9
+  },
+  {
+    "name": "squares_101",
+    "input": [1, 4, 9, 16, 25, 36, 49, 64, 81, 100],
+    "target": 101,
+    "expected": -1
+  },
+  {
+    "name": "squares_3",
+    "input": [1, 4, 9, 16, 25, 36, 49, 64, 81, 100],
+    "target": 3,
+    "expected": -1
+  },
+  {
+    "name": "sparse_-2147483649",
+    "input": [-2147483648, -2147483648, -35, 0, 5, 256, 32769, 2147483647],
+    "target": -2147483649,
+    "expected": -1
+  },
+  {
+    "name": "sparse_-2147483648",
+    "input": [-2147483648, -2147483648, -35, 0, 5, 256, 32769, 2147483647],
+    "target": -2147483648,
+    "expected": 0
+  },
+  {
+    "name": "sparse_5",
+    "input": [-2147483648, -2147483648, -35, 0, 5, 256, 32769, 2147483647],
+    "target": 5,
+    "expected": 4
+  },
+  {
+    "name": "sparse_2147483647",
+    "input": [-2147483648, -2147483648, -35, 0, 5, 256, 32769, 2147483647],
+    "target": 2147483647,
+    "expected": 7
+  },
+  {
+    "name": "sparse_2147483648",
+    "input": [-2147483648, -2147483648, -35, 0, 5, 256, 32769, 2147483647],
+    "target": 2147483648,
+    "expected": -1
+  },
+  {
+    "name": "sparse_3",
+    "input": [-2147483648, -2147483648, -35, 0, 5, 256, 32769, 2147483647],
+    "target": 3,
+    "expected": -1
+  },
+  {
+    "name": "threshold_-1",
+    "input": [0, 7, 12, 4095, 4095],
+    "target": -1,
+    "expected": -1
+  },
+  {
+    "name": "threshold_0",
+    "input": [0, 7, 12, 4095, 4095],
+    "target": 0,
+    "expected": 0
+  },
+  {
+    "name": "threshold_12",
+    "input": [0, 7, 12, 4095, 4095],
+    "target": 12,
+    "expected": 2
+  },
+  {
+    "name": "threshold_4095",
+    "input": [0, 7, 12, 4095, 4095],
+    "target": 4095,
+    "expected": 3
+  },
+  {
+    "name": "threshold_4096",
+    "input": [0, 7, 12, 4095, 4095],
+    "target": 4096,
+    "expected": -1
+  },
+  {
+    "name": "threshold_3",
+    "input": [0, 7, 12, 4095, 4095],
+    "target": 3,
+    "expected": -1
+  },
+  {
+    "name": "wide_-1",
+    "input": [0, 1, 255, 255, 256, 4095, 4096],
+    "target": -1,
+    "expected": -1
+  },
+  {
+    "name": "wide_0",
+    "input": [0, 1, 255, 255, 256, 4095, 4096],
+    "target": 0,
+    "expected": 0
+  },
+  {
+    "name": "wide_255",
+    "input": [0, 1, 255, 255, 256, 4095, 4096],
+    "target": 255,
+    "expected": 2
+  },
+  {
+    "name": "wide_4096",
+    "input": [0, 1, 255, 255, 256, 4095, 4096],
+    "target": 4096,
+    "expected": 6
+  },
+  {
+    "name": "wide_4097",
+    "input": [0, 1, 255, 255, 256, 4095, 4096],
+    "target": 4097,
+    "expected": -1
+  },
+  {
+    "name": "wide_3",
+    "input": [0, 1, 255, 255, 256, 4095, 4096],
+    "target": 3,
+    "expected": -1
+  },
+  {
+    "name": "skewed_0",
+    "input": [1, 2, 3, 4, 5, 6, 7, 8, 9, 1000000000000],
+    "target": 0,
+    "expected": -1
+  },
+  {
+    "name": "skewed_1",
+    "input": [1, 2, 3, 4, 5, 6, 7, 8, 9, 1000000000000],
+    "target": 1,
+    "expected": 0
+  },
+  {
+    "name": "skewed_6",
+    "input": [1, 2, 3, 4, 5, 6, 7, 8, 9, 1000000000000],
+    "target": 6,
+    "expected": 5
+  },
+  {
+    "name": "skewed_1000000000000",
+    "input": [1, 2, 3, 4, 5, 6, 7, 8, 9, 1000000000000],
+    "target": 1000000000000,
+    "expected": 9
+  },
+  {
+    "name": "skewed_1000000000001",
+    "input": [1, 2, 3, 4, 5, 6, 7, 8, 9, 1000000000000],
+    "target": 1000000000001,
+    "expected": -1
+  },
+  {
+    "name": "skewed_3",
+    "input": [1, 2, 3, 4, 5, 6, 7, 8, 9, 1000000000000],
+    "target": 3,
+    "expected": 2
+  },
+  {
+    "name": "nonsquare_-12",
+    "input": [-11, -5, 1, 2, 3, 4, 4, 4, 6, 6, 7, 8, 11, 11, 13, 17, 19],
+    "target": -12,
+    "expected": -1
+  },
+  {
+    "name": "nonsquare_-11",
+    "input": [-11, -5, 1, 2, 3, 4, 4, 4, 6, 6, 7, 8, 11, 11, 13, 17, 19],
+    "target": -11,
+    "expected": 0
+  },
+  {
+    "name": "nonsquare_6",
+    "input": [-11, -5, 1, 2, 3, 4, 4, 4, 6, 6, 7, 8, 11, 11, 13, 17, 19],
+    "target": 6,
+    "expected": 8
+  },
+  {
+    "name": "nonsquare_19",
+    "input": [-11, -5, 1, 2, 3, 4, 4, 4, 6, 6, 7, 8, 11, 11, 13, 17, 19],
+    "target": 19,
+    "expected": 16
+  },
+  {
+    "name": "nonsquare_20",
+    "input": [-11, -5, 1, 2, 3, 4, 4, 4, 6, 6, 7, 8, 11, 11, 13, 17, 19],
+    "target": 20,
+    "expected": -1
+  },
+  {
+    "name": "nonsquare_3",
+    "input": [-11, -5, 1, 2, 3, 4, 4, 4, 6, 6, 7, 8, 11, 11, 13, 17, 19],
+    "target": 3,
+    "expected": 4
+  }
+]

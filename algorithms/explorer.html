@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithm walkthroughs</title>
+<style>
+:root {
+    --ink: #182b38;
+    --muted: #485f72;
+    --rule: #cbd9df;
+    --teal: #006754;
+    --accent: #d0f3e6;
+    --warm: #ffdd97;
+    --paper: #fafcfb;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: #ecf2f1; color: var(--ink); font: 17px/1.55 system-ui,sans-serif }
+main { width: min(960px, 94%); margin: 4vh auto }
+nav, header, footer, .actions, .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+nav { font-size: 15px; margin-bottom: 2.4rem }
+a { color: var(--teal); font-weight: 600; text-underline-offset: 4px }
+h1, h2, p { margin: 0 }
+h1 { font-size: clamp(1.7rem,4vw,2.6rem); letter-spacing: -.045em; line-height: 1.15 }
+h2 { font-size: clamp(1.25rem,3vw,1.7rem); line-height: 1.25; letter-spacing: -.02em }
+label, #step { display:block; text-transform:uppercase; letter-spacing: .11em; color: var(--muted); font-size: .76rem; font-weight: 700 }
+select, button { border: 1px solid var(--rule); color: var(--ink); border-radius: 8px; padding: .7em 1em; font: 600 1rem system-ui; background: white; cursor: pointer }
+select { margin-top: .35rem; width: 100%; max-width: 100% }
+button:not(:disabled):hover { border-color: var(--teal) }
+button:disabled { opacity:.45; cursor:default }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #b0540e; outline-offset: 3px }
+#next { background: var(--teal); color: white }
+article { margin: 1.5rem 0 1rem; border: 1px solid var(--rule); border-radius: 18px; background: white; overflow: hidden }
+#diagram { background-color: var(--paper); background-image: radial-gradient(#d6e1de 1px,transparent 1px); background-size: 18px 18px; padding: 14px 12px }
+svg { display:block; width: 100%; max-width:790px; margin: auto }
+svg text { text-anchor:middle; fill:var(--ink); font:600 20px ui-monospace,Consolas,monospace }
+svg .label { font: 600 16px system-ui; fill: var(--muted) }
+svg .cell { stroke:#a7bbc4; fill:white }
+svg .active { stroke:#087a63; fill:var(--accent); stroke-width:2 }
+svg .focus { stroke:#b47613; fill:var(--warm); stroke-width:2 }
+svg .edge { stroke:#7792a0; stroke-width:2.3; fill:none; stroke-linecap:round }
+svg .route { stroke:var(--teal); stroke-width:5; fill:none; stroke-linecap:round }
+.copy { padding: 1.4rem 2rem; min-height: 9rem; border-block: 1px solid var(--rule) }
+.copy p { margin-top:.5rem; max-width: 78ch; color: var(--muted) }
+.toolbar { padding: 1.1rem 2rem; flex-wrap: wrap }
+input { flex:1; min-width:5rem; cursor:pointer; accent-color: var(--teal) }
+footer { color:var(--muted); font-size:.9rem }
+@media(max-width:680px) {
+    header { display:block }
+    header div { margin-top: 1.2rem }
+    .copy, .toolbar { padding: 1.2rem }
+    .actions { width:100% }
+    .actions button { flex:1 }
+    #diagram { padding:8px 0 }
+    footer { flex-wrap:wrap }
+    nav { margin-bottom:1.2rem }
+}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="./README.md">← Algorithms</a><a href="./matrix_exponentiation/explorer.html">Matrix explorer ↗</a></nav>
+<header>
+<h1>Algorithm walkthroughs</h1>
+<div><label for="topic">Choose a topic</label><select id="topic"></select></div>
+</header>
+<article>
+<div id="diagram"></div>
+<div class="copy" aria-live="polite"><h2 id="title"></h2><p id="note"></p></div>
+<div class="toolbar">
+<label for="position" id="step"></label>
+<input type="range" min="0" step="1" value="0" id="position">
+<div class="actions"><button id="prev">← Back</button><button id="next">Next →</button></div>
+</div>
+</article>
+<footer><a id="guide" href="./README.md">Open guide</a><span>Use the arrow keys to step through.</span></footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const text = (x, y, value, kind = "") =>
+    `<text x="${x}" y="${y}" class="${kind}">${value}</text>`;
+const line = (a, b, active = false) =>
+    `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="${active ? 'route' : 'edge'}"/>`;
+function row(y, items, active = [], focus = []) {
+    const step = Math.min(138, 600 / items.length);
+    return items.map((v, i) => {
+        const x = 320 + (i - (items.length - 1) / 2) * step;
+        const kind = focus.includes(i) ? "focus" : active.includes(i) ? "active" : "cell";
+        return `<rect class="${kind}" x="${x - step / 2 + 4}" y="${y - 24}" rx="8" width="${step - 8}" height="48"/>` +
+            text(x, y + 7, v);
+    }).join("");
+}
+function graph(points, edges, labels, picked = [], focus = []) {
+    const paths = edges.map(([a,b,on]) => line(points[a], points[b], on)).join("");
+    return paths + points.map(([x,y],i) => {
+        const style = focus.includes(i) ? "focus" : picked.includes(i) ? "active" : "cell";
+        return `<circle class="${style}" cx="${x}" cy="${y}" r="23"/>` + text(x,y+7,labels[i]);
+    }).join("");
+}
+const label = (y, value) => text(320, y, value, "label");
+const frames = {};
+function frame(topic, title, note, svg) {
+    (frames[topic] ??= []).push({ title, note, svg });
+}
+function compare(topic, title, note, top, a, bottom, b, active = [], focus = []) {
+    frame(topic, title, note, label(43,top) + row(94,a,active) + label(171,bottom) + row(220,b,[],focus));
+}
+
+// Adjacent inversions and the shrinking suffix of bubble sort.
+const values = [4, 1, 3, 2];
+for (let end = 3; end > 0; end--) {
+    let changed = false;
+    for (let i = 0; i < end; i++) {
+        const before = values.slice();
+        const swap = values[i] > values[i + 1];
+        if (swap) {
+            [values[i], values[i+1]] = [values[i+1], values[i]];
+            changed = true;
+        }
+        compare("sorting", swap ? "Swap adjacent neighbors" : "Keep this pair",
+            swap ? "The larger key moves right by one position. Each exchange removes one inversion." :
+                "The left key is already smaller. Keep their order.",
+            "Compare", before, "After this comparison", values, [i, i+1], [i, i+1]);
+    }
+    if (!changed) break;
+}
+frame("sorting", "The list is sorted", "The final scan made no exchanges. Every adjacent pair is ordered.",
+    label(90,"Result") + row(150,values,[0,1,2,3]));
+
+const keys = [1,3,5,5,5,9,12,15];
+let left = 0, right = keys.length;
+while (left < right) {
+    const mid = Math.floor((left + right) / 2);
+    const current = keys.map((_,i) => i).filter(i => i >= left && i < right);
+    const small = keys[mid] < 5;
+    const span = `Search [${left}, ${right}) for 5`;
+    if (small) left = mid + 1;
+    else right = mid;
+    frame("searching", "Probe index " + mid,
+        small ? "This key is too small. All indices up to this one can be discarded." :
+            "The probe is a possible first match. Keep its index as the upper bound and check for earlier matches.",
+        label(44,span) + row(94,keys,current,[mid]) + label(171,"Next lower and upper bounds") + row(219,[left,right]));
+}
+frame("searching","The first match is index " + left, "Both bounds meet at the same index. Verify that the key here really equals 5.",
+    label(90,"First occurrence") + row(150,keys,[],[left]));
+
+const hops = [[1,2,3,4,2]];
+while (hops.length < 3) {
+    const prev = hops.at(-1);
+    hops.push(prev.map(v => prev[v]));
+}
+for (const [i,v,title,note] of [
+    [0,0,"Begin with one step","Each cell is the destination from its column. The first hop sends node 0 to node 1."],
+    [1,0,"Compose two hops","Look up node 0, then look up the result in the same row. The two-step destination is 2."],
+    [2,1,"Use the bits of five","Five is 1 + 4. From node 0 take one step to 1. Four more steps from 1 lead to node 2."]]) {
+    let diagram = label(24,"Columns are starting nodes 0 through 4");
+    for (let j = 0; j <= i; j++) {
+        diagram += label(53+80*j, (1 << j) + (j ? " steps" : " step")) +
+            row(86+80*j,hops[j],[],i===j ? [v] : []);
+    }
+    frame("binary_lifting", title, note, diagram);
+}
+for (const [i, groups] of [["Start with four roots",["0","1","2","3"]],
+    ["Join 0 and 1",["0,1","2","3"]],["Join 2 and 3",["0,1","2,3"]],
+    ["Join 1 and 2",["0,1,2,3"]],["Try to join 0 and 3",["0,1,2,3"]]]) {
+    frame("union_find",i,i.startsWith("Try") ? "Both lookups reach the same root. The group count stays at one." :
+        "Every successful union replaces two groups with one. The vertices inside a cell are connected.",
+        label(75,"Connected groups") + row(130,groups,groups.map((_,j)=>j)) + label(223,"Components remaining = " + groups.length));
+}
+const tree = [[320,42],[182,135],[458,135],[110,228],[254,228],[386,228],[530,228]];
+const branches = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]];
+for (const [i, title, note, active] of [
+    [0,"Build sums from pairs","Each parent holds the sum of its two children. The bottom row contains the four original values.",[1,2]],
+    [1,"Query the interval [1, 4)","Read the leaf holding 3 and the whole subtree holding 11. Their total is 14.",[4,2]],
+    [2,"Change the third value to 1","Only this leaf and its ancestors change. The right subtree now holds 5, and the root holds 10.",[5,2,0]]]) {
+    frame("segment_trees",title,note,graph(tree,branches,i===2 ? [10,5,5,2,3,1,4] : [16,5,11,2,3,7,4],active));
+}
+compare("bitmask_dynamic_programming","Start with the empty subset","The rightmost bit represents A. Each one-bit mask can be formed by picking one project.",
+    "Chosen so far", ["000"],"Possible next masks",["001","010","100"],[0]);
+compare("bitmask_dynamic_programming","Take A first","Choosing B next gives 011. Choosing C gives 101. Each extension sets a previously clear bit.",
+    "Only A",["001"],"Next choices",["011","101"],[0],[0]);
+compare("bitmask_dynamic_programming","Merge histories","A then B and B then A both reach 011. For counting assignments, add both contributions. For a minimum, keep the cheaper equivalent state.",
+    "A first or B first",["001","010"],"Two ways to reach one mask",["011"],[0,1],[0]);
+
+for (const [i, state, note] of [
+    [0,"∅","There is no prefix ending in u, so stay at the root."],
+    [1,"s","Enter the branch for she."],[2,"sh","The current suffix sh is still a prefix."],
+    [3,"she","Report she and its terminal suffix he. Both end at index 3."],
+    [4,"her","Follow the suffix he to extend the match with r."],
+    [5,"hers","The word hers starts at index 2. One scan found all three matches."]]) {
+    const matches = i === 5 ? ["he","she","hers"] : i >= 3 ? ["he","she"] : ["—"];
+    frame("string_matching","Read “ushers” through index " + i, note, label(44,"Current character") +
+        row(94,Array.from("ushers"),[],[i]) + label(173,"State = " + state + "   ·   matches so far") +
+        row(220,matches,matches.map((_,j)=>j)));
+}
+for (const [title,note,marks,edges] of [
+    ["Choose a centroid","Removing 3 leaves two paths with three vertices each. Each side has at most half the original vertices.",[3],[]],
+    ["Choose the next two centers","The left component splits at 1, and the right component splits at 5.",[1,5],[2,3]],
+    ["Separate a pair","Nodes 0 and 2 were on the same side of 3. Their first separating center is 1, so their distance is 1 + 1 = 2.",[1],[2,3]]]) {
+    const chain = Array.from({length:7}, (_,i)=>[65+i*85,140]);
+    const links = chain.slice(1).map((_,i)=>[i,i+1]).filter(e=>!edges.includes(e[0]));
+    frame("centroid_decomposition",title,note,graph(chain, links, [0,1,2,3,4,5,6],marks, title.startsWith("Separate") ? [0,2] : []));
+}
+const square = [[224,236],[416,236],[224,44],[416,44],[320,140]];
+for (const [title,note,edges] of [
+    ["Test a turn","From A to B to C the signed cross product is positive. C is to the left of the directed line AB.",[[0,1,1],[1,2,1]]],
+    ["Keep the extreme corners","The perimeter goes A, B, D, C, then back to A. The center point P is interior.",[[0,1,1],[1,3,1],[3,2,1],[2,0,1]]],
+    ["Find a farthest pair","For a square of side two, the diagonal AD has squared length 2² + 2² = 8.",[[0,1],[1,3],[3,2],[2,0],[0,3,1]]]]) {
+    frame("computational_geometry",title,note,graph(square,edges,["A","B","C","D","P"],[],[4]));
+}
+const net = [[82,140],[320,42],[320,238],[558,140]];
+const arcs = [[0,1],[0,2],[1,3],[2,3],[1,2]];
+const caps = [3,2,2,3,1];
+for (const [title, note, flow, along] of [
+    ["Start with unused capacity","The forward arcs run left to right and from a down to b. Each label shows flow divided by capacity.",[0,0,0,0,0],[]],
+    ["Send two units through a","The edge from a to t is now full. One unit of capacity still leads into a.",[2,0,2,0,0],[0,2]],
+    ["Send two units through b","The two shortest paths carry four units in total. There is still room on the final edge from b.",[2,2,2,2,0],[1,3]],
+    ["Use the longer path","Send one more unit through s → a → b → t. All five units leaving s now reach t.",[3,2,2,3,1],[0,4,3]]]) {
+    let svg = graph(net,arcs.map(([a,b],i)=>[a,b,along.includes(i)]),["s","a","b","t"]);
+    [[180,68],[180,218],[460,68],[460,218],[369,146]].forEach(([x,y],i)=>svg+=text(x,y,flow[i]+"/"+caps[i]));
+    frame("network_flow",title,note,svg);
+}
+compare("fast_fourier_transform","Pad the coefficients","Two length-two lists have three output coefficients. Pad to four so a radix-2 transform can combine them without wraparound.",
+    "A", [1,2,0,0],"B", [3,4,0,0],[0,1],[0,1]);
+compare("fast_fourier_transform","Evaluate at four roots","Each column evaluates both polynomials at the same point, in order 1, −i, −1, i.",
+    "FFT of A",[3,"1−2i","−1","1+2i"],"FFT of B",[7,"3−4i","−1","3+4i"],[1],[1]);
+compare("fast_fourier_transform","Multiply, then invert","The second product is (1 − 2i)(3 − 4i) = −5 − 10i. The inverse transform recovers 3, 10, 8. Drop the final padding slot.",
+    "Products by frequency",[21,"−5−10i",1,"−5+10i"],"Coefficients",[3,10,8,0],[1],[1]);
+for(let step = 0; step <= 5; step++) {
+    const a = 2 ** -step;
+    const percent = x => Number((100*x).toFixed(3)) + "%";
+    frame("markov_chains","After " + step + (step===1 ? " transition" : " transitions"),
+        step ? "Each round transfers half of A’s remaining probability into B. Probability already in B stays there." :
+        "All probability starts in state A. The total stays equal to one.",
+        label(47,"Probability in each state") + row(99,["A","B"]) +
+        `<rect x="70" y="150" width="500" height="33" rx="5" fill="#ffdd97"/>
+        <rect x="70" y="150" width="${500*a}" height="33" rx="5" fill="#087a63"/>` +
+        row(230,[percent(a), percent(1-a)],[0],[1]));
+}
+const corners = [[0,0],[2,0],[2,2],[1,3],[0,3]];
+const plot = ([x,y]) => [175+x*100,240-y*64];
+const polygon = corners.map(plot);
+for(const [i, title, note] of [
+    [0,"Start at the origin","The shaded polygon is the set of feasible allocations. At the origin every unit of capacity is unused."],
+    [1,"Increase x to 2","The x limit binds first. At (2, 0) the value is 6 and two units of total capacity remain."],
+    [2,"Increase y to 2","At (2, 2) the value reaches 10. Moving toward (1, 3) would lose 3 from x and gain only 2 from y."]]) {
+    const path = polygon.slice(0,i+1);
+    const [x,y] = corners[i];
+    frame("linear_programming",title,note,
+        `<polygon points="${polygon.map(p=>p.join(",")).join(" ")}" fill="#d0f3e6" stroke="#087a63" stroke-width="2"/>` +
+        line([140,240],[450,240]) + line([175,260],[175,22]) +
+        path.slice(1).map((p,j)=>line(path[j],p,true)).join("") +
+        graph([path[i]],[],["●"],[],[0]) + text(470,246,"x") + text(150,30,"y") +
+        text(508,100,`(${x}, ${y})`) + text(508,144,`3x + 2y = ${3*x+2*y}`));
+}
+const names = {
+    "sorting": "Sorting",
+    "searching": "Searching",
+    "binary_lifting": "Binary Lifting",
+    "union_find": "Union-Find",
+    "segment_trees": "Segment Trees",
+    "bitmask_dynamic_programming": "Bitmask Dynamic Programming",
+    "string_matching": "String Matching",
+    "centroid_decomposition": "Centroid Decomposition",
+    "computational_geometry": "Computational Geometry",
+    "network_flow": "Network Flow",
+    "fast_fourier_transform": "Fast Fourier Transform",
+    "markov_chains": "Markov Chains",
+    "linear_programming": "Linear Programming"
+};
+const picker = $("topic");
+const slider = $("position");
+for (const [key, title] of Object.entries(names)) picker.add(new Option(title, key));
+
+function render(index) {
+    const key = picker.value;
+    const steps = frames[key];
+    index = Math.max(0, Math.min(index, steps.length - 1));
+    slider.max = steps.length - 1;
+    slider.value = index;
+    $("step").textContent = `Step ${index+1} of ${steps.length}`;
+    const current = steps[index];
+    $("title").textContent = current.title;
+    $("note").textContent = current.note;
+    $("diagram").innerHTML = `<svg role="img" viewBox="0 0 640 285"><title>${current.title}</title>${current.svg}</svg>`;
+    $("guide").href = "./" + key + "/README.md";
+    $("guide").textContent = "Open " + names[key] + " guide";
+    $("prev").disabled = index === 0;
+    $("next").textContent = index === steps.length-1 ? "Replay ↻" : "Next →";
+}
+function selectTopic() {
+    const key = location.hash.slice(1);
+    picker.value = Object.hasOwn(frames, key) ? key : "sorting";
+    render(0);
+}
+picker.onchange = () => { location.hash = picker.value; };
+window.onhashchange = selectTopic;
+slider.oninput = () => render(Number(slider.value));
+$("prev").onclick = () => render(Number(slider.value) - 1);
+$("next").onclick = () => render(slider.value === slider.max ? 0 : Number(slider.value)+1);
+document.addEventListener("keydown", event => {
+    if (event.target === picker || event.target === slider || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === "ArrowLeft") render(Number(slider.value)-1);
+    if (event.key === "ArrowRight") render(Number(slider.value)+1);
+});
+selectTopic();
+</script>
+</body>
+</html>
