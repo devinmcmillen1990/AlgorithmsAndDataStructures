@@ -26,6 +26,8 @@ The last edge can close a cycle without changing the component count. During a l
 | [Minimum Cable Cost](./02_minimum_cable/README.md) | Process cables in increasing order of cost |
 | [Flood Crossings](./03_flood_crossings/README.md) | Sort trips from highest water to lowest |
 
+For a grid example, see [Number of Islands with Union-Find](../../neetcode_150/11_graphs/01_number_of_islands/05_union_find_disjoint_set/SOLUTION.md). The walkthrough shows how a new land cell can join two groups and why an edge inside one group leaves the count unchanged.
+
 ## Running the code
 
 From the repository root, run the [tests](./tests.py) for all three problems.
